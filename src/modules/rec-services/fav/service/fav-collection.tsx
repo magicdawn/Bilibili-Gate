@@ -126,7 +126,7 @@ export class FavCollectionService implements IFavInnerService {
     if (!items.length) return
 
     const midsCount = countBy(items, (x) => x.upper.mid)
-    const list = Object.entries(midsCount).map(([mid, count]) => ({ mid, count }))
+    const list = Object.entries(midsCount).map(([mid, count]) => ({ mid: Number(mid), count }))
     // 出现次数最多的 mid, 合集: 应该只有一个 mid; 列表: 无能为力
     const topMids = orderBy(list, [(x) => x.count], ['desc'])
       .slice(0, 3)
@@ -136,11 +136,11 @@ export class FavCollectionService implements IFavInnerService {
       topMids.map(async (mid) => {
         if (abortSignal?.aborted) return
 
-        const info = await getSpaceAccInfo(mid)
+        const info = await getSpaceAccInfo(Number(mid))
         const face = info?.face
         if (face) {
           items
-            .filter((x) => x.upper.mid.toString() === mid)
+            .filter((x) => x.upper.mid === mid)
             .forEach((x) => {
               x.upper.face ||= face
             })

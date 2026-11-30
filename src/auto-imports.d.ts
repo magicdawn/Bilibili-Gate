@@ -9,6 +9,7 @@
 export {}
 declare global {
   const IconAkarIconsMiniplayer: typeof import('~icons/akar-icons/miniplayer.jsx').default
+  const IconBiPersonCircle: typeof import('~icons/bi/person-circle.jsx').default
   const IconBiUiChecksGrid: typeof import('~icons/bi/ui-checks-grid.jsx').default
   const IconCarbonStar: typeof import('~icons/carbon/star.jsx').default
   const IconCarbonStarFilled: typeof import('~icons/carbon/star-filled.jsx').default
@@ -35,6 +36,7 @@ declare global {
   const IconLineMdUploadingLoop: typeof import('~icons/line-md/uploading-loop.jsx').default
   const IconLucideCircle: typeof import('~icons/lucide/circle.jsx').default
   const IconLucideCircleCheck: typeof import('~icons/lucide/circle-check.jsx').default
+  const IconLucideCircleStar: typeof import('~icons/lucide/circle-star.jsx').default
   const IconLucideClock: typeof import('~icons/lucide/clock.jsx').default
   const IconLucideFolder: typeof import('~icons/lucide/folder.jsx').default
   const IconLucideFolderLock: typeof import('~icons/lucide/folder-lock.jsx').default
@@ -93,15 +95,18 @@ declare global {
   const IconParkOutlineTransferData: typeof import('~icons/icon-park-outline/transfer-data.jsx').default
   const IconParkOutlineVideoTwo: typeof import('~icons/icon-park-outline/video-two.jsx').default
   const IconParkOutlineWrite: typeof import('~icons/icon-park-outline/write.jsx').default
+  const IconPepiconsPencilPersonCircleFilled: typeof import('~icons/pepicons-pencil/person-circle-filled.jsx').default
   const IconPhCrownFill: typeof import('~icons/ph/crown-fill.jsx').default
   const IconPhThumbsDownDuotone: typeof import('~icons/ph/thumbs-down-duotone.jsx').default
   const IconPhThumbsUpDuotone: typeof import('~icons/ph/thumbs-up-duotone.jsx').default
+  const IconProiconsPersonCircle: typeof import('~icons/proicons/person-circle.jsx').default
   const IconRadixIconsCross2: typeof import('~icons/radix-icons/cross2.jsx').default
   const IconRadixIconsLockClosed: typeof import('~icons/radix-icons/lock-closed.jsx').default
   const IconRadixIconsLockOpen1: typeof import('~icons/radix-icons/lock-open1.jsx').default
   const IconRadixIconsOpenInNewWindow: typeof import('~icons/radix-icons/open-in-new-window.jsx').default
   const IconRadixIconsPerson: typeof import('~icons/radix-icons/person.jsx').default
   const IconRiFullscreenFill: typeof import('~icons/ri/fullscreen-fill.jsx').default
+  const IconSolarMedalRibbonLinear: typeof import('~icons/solar/medal-ribbon-linear.jsx').default
   const IconSvgSpinnersBarsRotateFade: typeof import('~icons/svg-spinners/bars-rotate-fade.jsx').default
   const IconTablerArrowForwardUp: typeof import('~icons/tabler/arrow-forward-up.jsx').default
   const IconTablerArrowNarrowLeft: typeof import('~icons/tabler/arrow-narrow-left.jsx').default
@@ -122,4 +127,5 @@ declare global {
   const IconTablerSortAscending2: typeof import('~icons/tabler/sort-ascending2.jsx').default
   const IconTablerSortDescending: typeof import('~icons/tabler/sort-descending.jsx').default
   const IconTablerSortDescending2: typeof import('~icons/tabler/sort-descending2.jsx').default
+  const IconTablerUserCircle: typeof import('~icons/tabler/user-circle.jsx').default
 }

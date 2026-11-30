@@ -208,10 +208,7 @@ export class DynamicFeedRecService extends BaseTabService<AllowedItemType> {
     const mids = await getFollowGroupMidsWithCache(this.groupId, this.config.groupExpectedCount)
     this.groupMids = new Set(mids)
     if (this.shouldEnableMergeTimeline(mids.length)) {
-      this.groupMergeTimelineService = new FollowGroupMergeTimelineService(
-        mids.map((x) => x.toString()),
-        this.config.videoOnly,
-      )
+      this.groupMergeTimelineService = new FollowGroupMergeTimelineService(mids, this.config.videoOnly)
     }
     this.groupMidsLoaded = true
   }

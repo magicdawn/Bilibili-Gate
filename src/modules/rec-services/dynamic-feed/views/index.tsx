@@ -32,7 +32,7 @@ export function dynamicFeedFilterSelectUp(payload: Partial<typeof dfStore>) {
   Object.assign(dfStore, payload)
   // 选择了 up, 去除红点
   if (payload.upMid) {
-    const item = dfStore.upList.find((x) => x.mid.toString() === payload.upMid)
+    const item = dfStore.upList.find((x) => x.mid === payload.upMid)
     if (item) item.has_update = false
   }
 }
@@ -111,7 +111,7 @@ function useScopeMenus(form: 'sidebar' | 'dropdown') {
         ),
         title: up.uname,
         onClick() {
-          onSelect({ ...clearPayload, upMid: up.mid.toString(), upName: up.uname, upFace: up.face })
+          onSelect({ ...clearPayload, upMid: up.mid, upName: up.uname, upFace: up.face })
         },
       }
     })

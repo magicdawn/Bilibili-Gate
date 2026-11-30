@@ -3,7 +3,7 @@ import { antNotification } from '$modules/antd'
 import { getIdbCache } from '$utility/idb'
 import { fetchDynamicFeeds } from '../api'
 import type { DynamicFeedItem } from '$define'
-import type { UpMidType } from '../store'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 const cache = getIdbCache<DynamicFeedItem[]>('dynamic-feed-items')
 const infoCache = getIdbCache<{ count: number; updatedAt: number }>('dynamic-feed-items-info') // cache.get is expensive

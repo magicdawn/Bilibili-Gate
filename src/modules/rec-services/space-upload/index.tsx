@@ -21,6 +21,7 @@ import { SpaceUploadTabbarView } from './views'
 import type { ReactNode } from 'react'
 import type { WritableDeep } from 'type-fest'
 import type { SpaceUploadItem, SpaceUploadItemExtend } from '$define'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 const warnAnonymousUsageOnce = once(() => {
   antMessage.warning('未登录, 查看投稿可能会受到限制!')
@@ -28,13 +29,13 @@ const warnAnonymousUsageOnce = once(() => {
 
 export const spaceUploadAvatarCache = new QuickLRU<number, string>({ maxSize: 100 })
 
-async function trySetFollowedMidSet(upMid: number) {
-  if (!upMid || followedMidSet.has(upMid.toString())) return
+async function trySetFollowedMidSet(upMid: UpMidType) {
+  if (!upMid || followedMidSet.has(upMid)) return
   await queryFollowedStatus(upMid)
 }
 
 type SpaceUploadServiceConfig = {
-  mids: string[]
+  mids: UpMidType[]
   groupId?: number
   order: SpaceUploadOrder
   searchText: string | undefined
@@ -63,7 +64,7 @@ export class SpaceUploadService extends BaseTabService<SpaceUploadItemExtend> {
   static PAGE_SIZE = 20
 
   // service config
-  mids: string[]
+  mids: UpMidType[]
   groupId: number | undefined
   order: SpaceUploadOrder
   searchText: string | undefined
@@ -168,13 +169,9 @@ export class SpaceUploadService extends BaseTabService<SpaceUploadItemExtend> {
 
     if (this.groupId !== undefined) {
       const mids = await getFollowGroupMids(this.groupId!)
-      mids.forEach((x) => followedMidSet.add(x.toString())) // mark followed
+      mids.forEach((x) => followedMidSet.add(x)) // mark followed
       if (!mids.length) throw new Error('Group is Empty!')
-      this.mergeTimelineService = new MergeTimelineService(
-        mids.map((x) => x.toString()),
-        this.order,
-        this.searchText,
-      )
+      this.mergeTimelineService = new MergeTimelineService(mids, this.order, this.searchText)
       return
     }
   }
@@ -254,7 +251,7 @@ export class SpaceUploadService extends BaseTabService<SpaceUploadItemExtend> {
       const grouped = groupBy(list, (x) => x.mid)
       for (const [mid, sublist] of Object.entries(grouped)) {
         const nickname = sublist.find((x) => x.author)?.author
-        if (nickname && !(await getUserNickname.queryCache(mid))) {
+        if (nickname && !(await getUserNickname.queryCache(Number(mid)))) {
           await getUserNickname.cache.set(mid, { val: nickname, ts: Date.now() })
         }
       }
@@ -269,7 +266,7 @@ export class SpaceUploadService extends BaseTabService<SpaceUploadItemExtend> {
 class MergeTimelineService implements IService<SpaceUploadItem> {
   singleUpServices: SingleUpService[]
   constructor(
-    public mids: string[],
+    public mids: UpMidType[],
     public order: SpaceUploadOrder,
     public searchText: string | undefined,
   ) {
@@ -333,7 +330,7 @@ class MergeTimelineService implements IService<SpaceUploadItem> {
 
 class SingleUpService {
   constructor(
-    public mid: string,
+    public mid: UpMidType,
     public order: SpaceUploadOrder,
     public searchText: string | undefined,
     public initialPage?: number | undefined,

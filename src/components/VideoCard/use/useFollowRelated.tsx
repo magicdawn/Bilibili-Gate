@@ -26,7 +26,7 @@ export function useInitFollowedStatusContext(
     if (checkIsAppRecommend(item) || checkIsPcRecommend(item)) return getFollowedStatus(cardData.recommendReason)
   }, [item, cardData])
 
-  const followedFromApi = useTrackedSnapshot(followedMidSet, (set) => !!authorMid && set.has(authorMid.toString()))
+  const followedFromApi = useTrackedSnapshot(followedMidSet, (set) => !!authorMid && set.has(authorMid))
 
   const updateFollowedStatus = useLockFn(async () => {
     if (!authorMid) return // must has valid mid

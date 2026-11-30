@@ -2,10 +2,11 @@ import { Result } from 'better-result'
 import { validateLoginedMid } from '$modules/login-status'
 import { request, WebApiError } from '$request'
 import { proxySetWithGmStorage } from '$utility/valtio'
+import type { UpMidType } from '$modules/bilibili/user/types'
 import type { FollowingsJson } from './types/following.api'
 
 export const { set: followedMidSet, replaceAllWith: followedMidSetReplaceAllWith } =
-  await proxySetWithGmStorage<string>('followed-mids')
+  await proxySetWithGmStorage<UpMidType>('followed-mids')
 
 export function fetchFullFollowings() {
   const ps = 50
@@ -27,7 +28,7 @@ export function fetchFullFollowings() {
       for (let pn = 2; pn <= maxPn; pn++) {
         const { mids } = yield* await singlePage(pn)
         // side-effect: add to store
-        mids.forEach((x) => followedMidSet.add(x.toString()))
+        mids.forEach((x) => followedMidSet.add(x))
         allMids = allMids.concat(mids)
       }
     }

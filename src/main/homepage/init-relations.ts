@@ -85,7 +85,7 @@ async function initMyBlacklist(useCache = true) {
       debug('my blocklist fetched: %o', mids)
       if (mids.length) {
         // replace
-        blacklistMidSetReplaceAllWith(mids.map((x) => x.toString()))
+        blacklistMidSetReplaceAllWith(mids)
         relationsStore.blacklistUpdatedAt = Date.now()
       }
     })
@@ -100,7 +100,7 @@ async function initMyFollowings(useCache = true) {
       debug('my followings fetched: %o', mids)
       if (mids.length) {
         // replace
-        followedMidSetReplaceAllWith(mids.map((x) => x.toString()))
+        followedMidSetReplaceAllWith(mids)
         relationsStore.followingsUpdatedAt = Date.now()
       }
     })

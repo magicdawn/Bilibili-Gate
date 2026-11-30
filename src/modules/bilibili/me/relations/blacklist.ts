@@ -8,7 +8,7 @@ import { validateLoginedMid } from '$modules/login-status'
 import { request, WebApiError } from '$request'
 import { proxySetWithGmStorage } from '$utility/valtio'
 import { modifyRelations } from './common'
-import type { UpMidType } from '$modules/rec-services/dynamic-feed/store'
+import type { UpMidType } from '$modules/bilibili/user/types'
 import type { ListBlackJson } from './types/list-black.api'
 
 export const blacklistAdd = blacklistActionFactory('follow')
@@ -22,7 +22,7 @@ export const UserBlacklistService = {
 export const { set: blacklistMidSet, replaceAllWith: blacklistMidSetReplaceAllWith } =
   await proxySetWithGmStorage<UpMidType>('blacklist-mids')
 
-export function useInBlacklist(upMid?: string) {
+export function useInBlacklist(upMid?: UpMidType) {
   const set = useSnapshot(blacklistMidSet)
   return !!upMid && set.has(upMid)
 }
@@ -30,7 +30,7 @@ export function useInBlacklist(upMid?: string) {
 function blacklistActionFactory(action: 'follow' | 'remove') {
   const act = action === 'follow' ? 5 : 6
 
-  return async function blacklistAction(upMid: string) {
+  return async function blacklistAction(upMid: UpMidType) {
     const success = await modifyRelations(upMid, act)
 
     if (success) {

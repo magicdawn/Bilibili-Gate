@@ -73,7 +73,7 @@ export async function moveFavs(resources: string | string[], src: string | numbe
     resources: [resources].flat().join(','),
     src_media_id: src.toString(),
     tar_media_id: target.toString(),
-    mid: getUid(),
+    mid: getUid().toString(),
     platform: 'web',
     csrf: getCsrfToken(),
   })

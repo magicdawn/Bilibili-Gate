@@ -8,6 +8,7 @@ import { getLoginStatus } from '$modules/login-status'
 import { request, WebApiError } from '$request'
 import { modifyRelations } from './common'
 import { followedMidSet } from './following-state'
+import type { UpMidType } from '$modules/bilibili/user/types'
 import type { FollowStateJson } from './types/follow-state.api'
 import type { RelationAttributeEntity } from './types/shared'
 
@@ -17,7 +18,7 @@ function followActionFactory(action: 'follow' | 'unfollow') {
 
   const act = action === 'follow' ? 1 : 2
 
-  return async function followAction(upMid: string) {
+  return async function followAction(upMid: UpMidType) {
     const success = await modifyRelations(upMid, act)
     if (success) {
       if (action === 'follow') followedMidSet.add(upMid)
@@ -39,7 +40,7 @@ export function isFollowedFromRelationAttribute(relationAttribute: RelationAttri
   return !!relationAttribute.attribute && [1, 2, 6].includes(relationAttribute.attribute)
 }
 
-async function fetchRelationEntity(upMid: string | number): Promise<RelationAttributeEntity | undefined> {
+async function fetchRelationEntity(upMid: UpMidType): Promise<RelationAttributeEntity | undefined> {
   if (!getLoginStatus()) return
   const res = await request.get<FollowStateJson>('/x/relation', { params: { fid: upMid } })
   const validateResult = WebApiError.validateAxiosResponse(res, '获取关系失败')
@@ -56,10 +57,10 @@ export const queryRelationEntity = pMemoize(fetchRelationEntity, {
 /**
  * 返回 boolean | undefined, undefined 表示未知
  */
-export async function queryFollowedStatus(upMid: string | number) {
+export async function queryFollowedStatus(upMid: UpMidType) {
   const entity = await queryRelationEntity(upMid)
   if (!entity) return
   const val = isFollowedFromRelationAttribute(entity)
-  val ? followedMidSet.add(upMid.toString()) : followedMidSet.delete(upMid.toString())
+  val ? followedMidSet.add(upMid) : followedMidSet.delete(upMid)
   return val
 }

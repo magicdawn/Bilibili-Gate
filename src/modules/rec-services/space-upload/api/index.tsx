@@ -8,6 +8,7 @@ import { appError } from '$common'
 import { IconForFav, IconForPlayer, IconForTimestamp } from '$modules/icon'
 import { isWebApiSuccess, request, WebApiError } from '$request'
 import type { ReactNode } from 'react'
+import type { UpMidType } from '$modules/bilibili/user/types'
 import type { SpaceUploadJson } from './space-upload.api'
 
 export enum SpaceUploadOrder {
@@ -72,7 +73,7 @@ export async function getSpaceUpload({
   keyword = '',
   pagenum = 1,
 }: {
-  mid: string | number
+  mid: UpMidType
   order?: SpaceUploadOrder
   keyword?: string
   pagenum?: number

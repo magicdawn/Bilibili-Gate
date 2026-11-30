@@ -47,6 +47,7 @@ import { useInBlacklist } from '$modules/bilibili/me/relations/blacklist'
 import { useInFilterByAuthorList } from '$modules/filter/block-state'
 import { checkIsNormalVideo, KNOWN_GOTO, normalizeCardData, type IVideoCardData } from '$modules/filter/normalize'
 import { IconForCopy } from '$modules/icon'
+import { useIsSelf } from '$modules/login-status'
 import { useMultiSelectState } from '$modules/multi-select/store'
 import { SpaceUploadItemHelper } from '$modules/rec-services/space-upload/api/helper'
 import { buildSpaceUploadVideoCardUrl, spaceUploadStore } from '$modules/rec-services/space-upload/store'
@@ -407,6 +408,9 @@ const VideoCardInner = memo(function VideoCardInner({
   const followedStatusContext = useInitFollowedStatusContext(item, cardData, contextMenuOpenEvent)
   const { followed } = followedStatusContext
 
+  // is self
+  const isSelf = useIsSelf(authorMid)
+
   // 打开视频卡片
   const {
     onOpenWithMode,
@@ -482,6 +486,7 @@ const VideoCardInner = memo(function VideoCardInner({
     watchlaterHandle,
     favHandle,
     followed,
+    isSelf,
     hasDislikeEntry,
     onTriggerDislike,
     onRemoveCurrent,

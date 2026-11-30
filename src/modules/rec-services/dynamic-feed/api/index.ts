@@ -2,7 +2,7 @@ import { baseDebug } from '$common'
 import { request, WebApiError } from '$request'
 import { normalizeDynamicFeedItem } from './df-normalize'
 import type { DynamicFeedJson } from '$define'
-import type { UpMidType } from '../store'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 const dfTypes = new Set<string>()
 const majorTypes = new Set<string>()

@@ -7,6 +7,7 @@ import { AntdTooltip } from '$modules/antd/custom'
 import { IconForDynamicFeed, IconForSpaceUpload } from '$modules/icon'
 import { DynamicFeedQueryKey } from '$modules/rec-services/dynamic-feed/store'
 import { SpaceUploadQueryKey } from '$modules/rec-services/space-upload/store'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 export function addUpCardQuickLinks() {
   queryAllThenProcess()
@@ -43,7 +44,7 @@ function processSingleUpCard(card: HTMLElement) {
   )
 }
 
-function UpCardQuickLinks({ mid }: { mid: string | number }) {
+function UpCardQuickLinks({ mid }: { mid: UpMidType }) {
   const spaceUploadHref = `https://${BiliDomain.Main}/?${SpaceUploadQueryKey.Mid}=${mid}`
   const dynamicFeedHref = `https://${BiliDomain.Main}/?${DynamicFeedQueryKey.Mid}=${mid}`
   return (

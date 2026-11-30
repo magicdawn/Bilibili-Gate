@@ -3,7 +3,7 @@ import pmap from 'promise.map'
 import { wrapWithIdbCache } from '$utility/idb'
 import { fetchDynamicFeeds } from '../api'
 import type { DynamicFeedItem } from '$define'
-import type { UpMidType } from '../store'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 export const fetchDynamicFeedsWithCache = wrapWithIdbCache({
   fn: fetchDynamicFeeds,

@@ -6,6 +6,7 @@ import { proxyMapWithGmStorage } from '$utility/valtio'
 import { DurationInputHelper } from '../_shared/duration-input-helper'
 import { formatFavCollectionGateUrl } from '../fav/fav-url'
 import { SpaceUploadOrder } from './api'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 export enum SpaceUploadQueryKey {
   Mid = 'space-mid',
@@ -34,6 +35,8 @@ const mids = (QUERY_SPACE_UPLOAD_MID || '')
   .map((x) => x.trim())
   .filter(Boolean)
   .filter((x) => /^\d+$/.test(x))
+  .map(Number)
+  .filter((x) => !Number.isNaN(x))
 const groupId = QUERY_SPACE_UPLOAD_GROUP_ID ? Number(QUERY_SPACE_UPLOAD_GROUP_ID) : undefined
 export const SHOW_SPACE_UPLOAD_ONLY = !!mids.length || groupId !== undefined
 
@@ -134,7 +137,7 @@ const store = proxy({
 export { store as spaceUploadStore }
 
 export function buildSpaceUploadVideoCardUrl(
-  mid: string | number | undefined,
+  mid: UpMidType | string | undefined,
   bvid: string,
   aid?: string | number,
   config?: Pick<Settings['spaceUpload'], 'continuePlay' | 'continuePlayDirection' | 'useCollectionUrl'> & {

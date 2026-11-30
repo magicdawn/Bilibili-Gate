@@ -46,12 +46,12 @@ import {
   DynamicFeedQueryKey,
   QUERY_DYNAMIC_FILTER_TEXT,
   SHOW_DYNAMIC_FEED_ONLY,
-  type UpMidType,
 } from '../store'
 import { SelectedGroupExternalLink } from './fragments'
 import type { CheckboxChangeEvent } from 'antd/es/checkbox'
 import type { Get } from 'type-fest'
 import type { FollowGroup } from '$modules/bilibili/me/follow-group/types/groups'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 const minDurationPresets = [10, 30, 1 * 60, 2 * 60, 5 * 60, 10 * 60, 15 * 60, 20 * 60] // in seconds
 const maxDurationPresets = [1, 2, 5, 10, 15, 20, 30, 45, 60].map((m) => m * 60) // in seconds
@@ -348,7 +348,7 @@ function FilterCacheRelated() {
   const onChange = useCallback(async (e: CheckboxChangeEvent) => {
     if (!upMid) return
     const val = e.target.checked
-    const args = val ? { add: [upMid] } : { remove: [upMid] }
+    const args = val ? { add: [upMid].map((x) => x.toString()) } : { remove: [upMid].map((x) => x.toString()) }
     await updateSettingsInnerArray('dynamicFeed.__internal.cacheAllItemsUpMids', args)
   }, [])
 

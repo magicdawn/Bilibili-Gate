@@ -10,7 +10,6 @@ import clsx from 'clsx'
 import dayjs from 'dayjs'
 import { memo, useMemo, type MouseEventHandler, type ReactNode } from 'react'
 import { useUnoMerge } from 'unocss-merge/react'
-import { useSnapshot } from 'valtio'
 import { APP_CLS_CARD_RECOMMEND_REASON } from '$common'
 import { appClsDarkSelector } from '$common/css-vars-export.module.scss'
 import { appPrimaryColorValue } from '$components/css-vars'
@@ -20,9 +19,9 @@ import { PcRecGoto } from '$define/pc-recommend'
 import { ELiveStatus, type EGridDisplayMode } from '$enums'
 import { DESC_SEPARATOR, type IVideoCardData } from '$modules/filter/normalize'
 import { IconAnimatedChecked, IconForLive } from '$modules/icon'
+import { useIsSelf } from '$modules/login-status'
 import { fetchAppRecommendFollowedPubDate } from '$modules/rec-services/app'
 import { formatSpaceUrl } from '$modules/rec-services/dynamic-feed/shared'
-import { settings } from '$modules/settings'
 import { getAvatarSrc } from '$utility/image'
 import { formatAccurateTimestamp } from '$utility/video'
 import { showNativeContextMenuWhenAltKeyPressed } from '../context-menus'
@@ -99,7 +98,6 @@ export const VideoCardBottom = memo(function ({
   followed: boolean
   handleVideoLinkClick?: MouseEventHandler
 }) {
-  const { useBorder } = useSnapshot(settings.style.videoCard)
   const target = useLinkTarget()
   const displayingAsList = isDisplayAsList(gridDisplayMode)
 
@@ -134,6 +132,7 @@ export const VideoCardBottom = memo(function ({
   const authorHref = authorMid ? formatSpaceUrl(authorMid) : href
 
   const streaming = (checkIsLive(item) || checkIsHistory(item)) && item.live_status === ELiveStatus.Streaming
+  const isSelf = useIsSelf(authorMid)
 
   const { data: pubtsFromApi } = useRequest(() => fetchAppRecommendFollowedPubDate(item, cardData), {
     refreshDeps: [item, cardData],
@@ -293,12 +292,13 @@ export const VideoCardBottom = memo(function ({
    */
 
   let avatarAddon: ReactNode
-  if (streaming) {
-    avatarAddon = <IconForLive active className='absolute bottom-0 right-0 size-12px rounded-full bg-gate-primary' />
+  const clsAddonIcon = 'absolute bottom-0 right-0 size-12px rounded-full bg-gate-primary color-white'
+  if (isSelf) {
+    avatarAddon = <IconTablerUserCircle className={clsx(clsAddonIcon, 'size-14px')} />
+  } else if (streaming) {
+    avatarAddon = <IconForLive active className={clsAddonIcon} />
   } else if (followed) {
-    avatarAddon = (
-      <IconAnimatedChecked className='absolute bottom-0 right-0 size-12px rounded-full bg-gate-primary color-white' />
-    )
+    avatarAddon = <IconAnimatedChecked className={clsAddonIcon} />
   }
 
   return (

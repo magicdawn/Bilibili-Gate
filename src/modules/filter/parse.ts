@@ -1,29 +1,35 @@
+import type { UpMidType } from '$modules/bilibili/user/types'
+
 export const REG_MID_WITH_REMARK = /^(?<mid>\d+)\((?<remark>[\S ]+)\)$/
 export const REG_MID = /^\d+$/
 
-export function parseUpRepresent(author: string): Partial<{ mid: string; remark: string }> {
+export function parseUpRepresent(author: string): Partial<{ mid: UpMidType; remark: string }> {
   if (REG_MID_WITH_REMARK.test(author)) {
     const groups = REG_MID_WITH_REMARK.exec(author)?.groups
-    const mid = groups?.mid
+    const mid = groups?.mid ? Number(groups?.mid) : undefined
     const remark = groups?.remark
     return { mid, remark }
   }
 
   // 会有纯数字的用户名么?
   if (REG_MID.test(author)) {
-    return { mid: author, remark: undefined }
+    return { mid: Number(author), remark: undefined }
   }
 
   return {}
 }
 
 export function parseFilterByAuthor(keywords: readonly string[]) {
-  const blockUpMids = new Set<string>()
+  const blockUpMids = new Set<UpMidType>()
   const blockUpNames = new Set<string>()
 
   keywords.forEach((keyword) => {
     const { mid } = parseUpRepresent(keyword)
-    mid ? blockUpMids.add(mid) : blockUpNames.add(keyword)
+    if (mid && !Number.isNaN(mid)) {
+      blockUpMids.add(mid)
+    } else {
+      blockUpNames.add(keyword)
+    }
   })
 
   return { blockUpMids, blockUpNames }

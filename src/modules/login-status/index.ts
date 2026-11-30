@@ -61,3 +61,13 @@ export function getLoginStatus() {
 export function useLoginStatus() {
   return useTrackedSnapshot(loginStore, calcLoginStatus)
 }
+
+export function useSelfMid() {
+  return useTrackedSnapshot(loginStore, (s) => {
+    return s.loginInfo && 'mid' in s.loginInfo ? s.loginInfo.mid : Number(getUid())
+  })
+}
+
+export function useIsSelf(mid: number | undefined) {
+  return useSelfMid() === mid
+}

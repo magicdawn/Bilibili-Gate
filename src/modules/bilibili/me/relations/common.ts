@@ -1,18 +1,19 @@
 import { isWebApiSuccess, request } from '$request'
 import { getCsrfToken, getUid } from '$utility/cookie'
 import toast from '$utility/toast'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 /**
  * 拷贝自 space.bilibili.com 代码
  */
 
-export async function modifyRelations(upMid: string, act: number) {
+export async function modifyRelations(upMid: UpMidType, act: number) {
   const uid = getUid()
   const csrf = getCsrfToken()
 
   // form
   const params = new URLSearchParams({
-    fid: upMid,
+    fid: upMid.toString(),
     act: String(act),
 
     re_src: '11',

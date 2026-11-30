@@ -70,6 +70,8 @@ type UseContextMenuOptions = {
   watchlaterHandle: WatchlaterHandle
   favHandle: FavHandle
   followed: boolean
+  isSelf: boolean
+
   hasDislikeEntry: boolean
   onTriggerDislike: () => unknown
   onRemoveCurrent: ((item: RecItemType, data: IVideoCardData, silent?: boolean) => void | Promise<void>) | undefined
@@ -88,6 +90,7 @@ export function useContextMenus({
   favHandle,
   watchlaterHandle,
   followed,
+  isSelf,
 
   hasDislikeEntry,
   onTriggerDislike,
@@ -244,7 +247,7 @@ export function useContextMenus({
         icon: <IconForDesc className={clsContextMenuIcon} />,
         onClick() {
           const u = new URL('/', location.href)
-          u.searchParams.set(DynamicFeedQueryKey.Mid, authorMid)
+          u.searchParams.set(DynamicFeedQueryKey.Mid, authorMid.toString())
           const currentIndexInGrid = getCurrentGridItems().findIndex(
             (x) => x.api === EApiType.DynamicFeed && x.id_str === item.id_str,
           )
@@ -264,7 +267,7 @@ export function useContextMenus({
         key: '动态: 从此项开始截止',
         onClick() {
           const u = new URL('/', location.href)
-          u.searchParams.set(DynamicFeedQueryKey.Mid, authorMid)
+          u.searchParams.set(DynamicFeedQueryKey.Mid, authorMid.toString())
           u.searchParams.set(DynamicFeedQueryKey.MinId, item.id_str)
           openNewTab(u.href)
         },
@@ -369,10 +372,11 @@ export function useContextMenus({
     ])
 
     // I'm interested in this video or the author
+    const selfOrUp = isSelf ? '自己' : ' UP '
     const interestedMenus = defineAntMenus([
       // [投稿,动态]
       {
-        test: hasViewUpVideoListEntry && followed, // has both entry
+        test: hasViewUpVideoListEntry && (followed || isSelf), // has both entry
         key: `查看「投稿」与「动态」的区别`,
         label: `查看「投稿」与「动态」的区别`,
         icon: <IconForOpenExternalLink className={clsContextMenuIcon} />,
@@ -383,8 +387,8 @@ export function useContextMenus({
       },
       {
         test: hasViewUpVideoListEntry,
-        key: '查看 UP 的投稿',
-        label: `查看 UP 的投稿`,
+        key: `查看${selfOrUp}的投稿`,
+        label: `查看${selfOrUp}的投稿`,
         icon: <IconForSpaceUpload className={clsContextMenuIcon} />,
         onClick: onViewUpSpaceUpload,
       },
@@ -392,9 +396,9 @@ export function useContextMenus({
 
       // 动态
       {
-        test: hasViewUpVideoListEntry && followed,
-        key: '查看 UP 的动态',
-        label: `查看 UP 的动态`,
+        test: hasViewUpVideoListEntry && (followed || isSelf),
+        key: `查看${selfOrUp}的动态`,
+        label: `查看${selfOrUp}的动态`,
         icon: <IconForDynamicFeed className={clsContextMenuIcon} />,
         onClick: onViewUpDyn,
       },
@@ -560,9 +564,11 @@ export function useContextMenus({
     item,
     cardData,
     tab,
-    // contexts
+    // states
     watchlaterHandle,
     favHandle,
+    followed,
+    isSelf,
     // entries
     hasDislikeEntry,
     hasUnfollowEntry,

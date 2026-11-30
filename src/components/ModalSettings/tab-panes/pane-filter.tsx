@@ -358,7 +358,7 @@ async function clear_filterByAuthor_uselessRemarkData() {
       if (nickname !== remark) return item
 
       // cleanup remark, keep mid only
-      return mid
+      return mid.toString()
     },
     Infinity, // concurrency does not matter, since internal `__fetchSpaceAccInfo` has concurrency limit
   )

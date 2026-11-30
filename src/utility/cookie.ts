@@ -1,5 +1,6 @@
 import memoizeOne from 'memoize-one'
 import toast from './toast'
+import type { UpMidType } from '$modules/bilibili/user/types'
 
 export const parseCookieStr = memoizeOne((documentCookieStr: string): Record<string, string> => {
   const cookies: Record<string, string> = {}
@@ -37,6 +38,7 @@ export function getCsrfToken(): string {
   return csrfToken
 }
 
-export function getUid(): string {
-  return parseCookie()[EBiliCookieKey.Uid] || ''
+export function getUid(): UpMidType {
+  const s = parseCookie()[EBiliCookieKey.Uid]
+  return s ? Number(s) : 0 // 无意义的 0
 }
