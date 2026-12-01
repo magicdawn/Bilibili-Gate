@@ -204,7 +204,7 @@ export function getPaths<T extends object>(obj: T, parentPath = '', result: stri
   }
 
   for (const key in obj) {
-    if (!Object.prototype.hasOwnProperty.call(obj, key)) continue
+    if (!Object.hasOwn(obj, key)) continue
 
     const value = obj[key]
     const currentPath = parentPath ? `${parentPath}.${key}` : key
@@ -247,7 +247,7 @@ export function getBooleanPaths<T extends object>(obj: T, parentPath = ''): Bool
   const result: string[] = []
 
   for (const key in obj) {
-    if (!Object.prototype.hasOwnProperty.call(obj, key)) continue
+    if (!Object.hasOwn(obj, key)) continue
 
     const value = obj[key]
     const currentPath = parentPath ? `${parentPath}.${key}` : key
@@ -286,7 +286,7 @@ export function getListPaths<T extends object>(obj: T, parentPath = ''): ListPat
   const result: string[] = []
 
   for (const key in obj) {
-    if (!Object.prototype.hasOwnProperty.call(obj, key)) continue
+    if (!Object.hasOwn(obj, key)) continue
 
     const value = obj[key]
     const currentPath = parentPath ? `${parentPath}.${key}` : key
@@ -327,7 +327,7 @@ export function getObjectPaths<T extends object>(obj: T, parentPath = ''): Objec
   }
 
   for (const key in obj) {
-    if (!Object.prototype.hasOwnProperty.call(obj, key)) continue
+    if (!Object.hasOwn(obj, key)) continue
 
     const value = obj[key]
     const currentPath = parentPath ? `${parentPath}.${key}` : key

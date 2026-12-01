@@ -14,5 +14,7 @@ export default fromSxzz(undefined, ...oxlint.buildFromOxlintConfigFile(import.me
   ],
   'unicorn/prefer-modern-dom-apis': 'off',
   'unicorn/prefer-default-parameters': 'off',
+  'unicorn/prefer-logical-operator-over-ternary': 'off',
   'baseline-js/use-baseline': 'off',
+  'e18e/ban-dependencies': ['off', { allowed: ['axios'] }],
 })

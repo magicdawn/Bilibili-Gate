@@ -10,6 +10,7 @@ import {
   sortFavFolders,
   type FavFolderOrder,
 } from '$components/ModalFavManager/fav-folder-order'
+import { RefreshFavFoldersButton } from '$components/ModalFavManager/fragments'
 import { useOnRefresh } from '$components/Recommends/rec.shared'
 import { sidebarBottomLine, useRevealMenuSelectedKey, useSidebarVisible } from '$components/RecSidebar/sidebar-shared'
 import { ETab } from '$enums'
@@ -50,9 +51,11 @@ function useScopeMenus(parentView: 'sidebarView' | 'tabbarView', extraOnMenuItem
     let menuItemFavFolders: PossibleAntMenuItem
     {
       let _folders = folders
-      let labelAddon: ReactNode
+      let folderRefreshButton: ReactNode
+      let orderSwitcher: ReactNode
       if (parentView === 'sidebarView') {
-        labelAddon = needFavFolderOrderSwitcher && (
+        folderRefreshButton = <RefreshFavFoldersButton />
+        orderSwitcher = needFavFolderOrderSwitcher && (
           <FavFolderOrderSwitcher
             className='ml-4'
             value={sidebarFavFolderOrder}
@@ -79,7 +82,15 @@ function useScopeMenus(parentView: 'sidebarView' | 'tabbarView', extraOnMenuItem
       })
       menuItemFavFolders = !!_folders.length && {
         type: 'group',
-        label: <div className='flex items-center justify-between line-height-snug'>收藏夹{labelAddon}</div>,
+        label: (
+          <div className='flex items-center justify-between line-height-snug'>
+            <span className='inline-flex-center gap-x-1'>
+              收藏夹
+              {folderRefreshButton}
+            </span>
+            {orderSwitcher}
+          </div>
+        ),
         children: subMenus,
       }
     }

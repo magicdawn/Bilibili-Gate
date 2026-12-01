@@ -1,7 +1,7 @@
 /* eslint-disable require-await */
 import { useHotkey } from '@tanstack/react-hotkeys'
 import { useClickAway, useMemoizedFn, useRequest, useSet, useUnmount, useUpdateEffect } from 'ahooks'
-import { Button, Checkbox, Dropdown, Empty, Input, Popover, Slider, Spin } from 'antd'
+import { Button, Checkbox, ConfigProvider, Dropdown, Empty, Input, Popover, Slider, Spin } from 'antd'
 import clsx from 'clsx'
 import { assert, isEqual, uniqBy } from 'es-toolkit'
 import PinyinMatch from 'pinyin-match'
@@ -11,7 +11,7 @@ import { useUnoMerge } from 'unocss-merge/react'
 import { useSnapshot } from 'valtio'
 import { BaseModal, BaseModalClassNames, ModalClose } from '$components/_base/BaseModal'
 import { HelpInfo } from '$components/_base/HelpInfo'
-import { antSpinIndicator, clsZModalFavManager } from '$components/fragments'
+import { antSpinIndicator, clsZModalFavManager, clsZModalFavManagerPopupBase, parseZ } from '$components/fragments'
 import { explainForFlag } from '$components/ModalSettings/index.shared'
 import { BILI_BRAND_PINK_THEME } from '$components/ModalSettings/theme.shared'
 import { clsContextMenuIcon } from '$components/VideoCard/context-menus'
@@ -29,14 +29,14 @@ import {
   IconForReset,
 } from '$modules/icon'
 import { formatFavFolderGateUrl } from '$modules/rec-services/fav/fav-url'
-import { favStore, updateFavFolderList } from '$modules/rec-services/fav/store'
+import { favStore } from '$modules/rec-services/fav/store'
 import { useSettingsSnapshot } from '$modules/settings'
 import { getUid } from '$utility/cookie'
 import { assertNever } from '$utility/type'
 import { proxyWithLocalStorage } from '$utility/valtio'
 import { FavFolderOrderSwitcher, isValidFavFolderOrder, sortFavFolders, type FavFolderOrder } from './fav-folder-order'
 import { RenameFavFolderPopover } from './fav-folder-popovers'
-import { NewFavFolderButton } from './fragments'
+import { NewFavFolderButton, RefreshFavFoldersButton, useUpdateFavFoldersRequest } from './fragments'
 import type { Promisable } from 'type-fest'
 import type { FavFolder } from '$modules/rec-services/fav/types/folders/list-all-folders'
 
@@ -139,7 +139,7 @@ export function ModalFavManager({
 }: ModalFavTypes.Props) {
   const { modalWidth, favFolderOrder, singleSelect: singleSelectFromStore } = useSnapshot(localStore)
   const { folders } = useSnapshot(favStore)
-  const $updateFoldersReq = useRequest(updateFavFolderList, { manual: true })
+  const $updateFoldersReq = useUpdateFavFoldersRequest()
   const $pickOkActionReq = useRequest(async (result: ModalFavTypes.Result) => pickOkAction?.(result), { manual: true })
   const $modifyOkActionReq = useRequest(async (result: ModalFavTypes.Result) => modifyOkAction?.(result), {
     manual: true,
@@ -269,168 +269,176 @@ export function ModalFavManager({
       clsModalMask={clsZModalFavManager}
       clsModal='rounded-15px'
     >
-      <div className={BaseModalClassNames.modalHeader}>
-        <div className='flex flex-wrap items-center gap-x-10px gap-y-1'>
-          <div className={BaseModalClassNames.modalTitle}>
-            {faved ? <IconForFaved className='size-25px' /> : <IconForFav className='size-25px' />}
-            <span className='ml-5px'>{modalTitle}</span>
-          </div>
+      <ConfigProvider theme={{ token: { zIndexPopupBase: parseZ(clsZModalFavManagerPopupBase) } }}>
+        <div className={BaseModalClassNames.modalHeader}>
+          <div className='flex flex-wrap items-center gap-x-10px gap-y-1'>
+            <div className={BaseModalClassNames.modalTitle}>
+              {faved ? <IconForFaved className='size-25px' /> : <IconForFav className='size-25px' />}
+              <span className='ml-5px'>{modalTitle}</span>
+            </div>
 
-          <HelpInfo className='mx-0 size-1.3em'>
-            1. 使用 <HotkeyDisplay k='R' className='mx-2px' /> 刷新收藏夹 <br />
-            2. 使用 <HotkeyDisplay k='Escape' className='mx-2px' /> 取消操作, 关闭窗口 <br />
-            3. 使用 拼音 / 拼音首字母 过滤收藏夹标题 <br />
-            4. 重命名收藏夹: 收藏夹 - 右键菜单 - 重命名
-          </HelpInfo>
+            <HelpInfo className='mx-0 size-1.3em'>
+              1. 使用 <HotkeyDisplay k='R' className='mx-2px' /> 刷新收藏夹 <br />
+              2. 使用 <HotkeyDisplay k='Escape' className='mx-2px' /> 取消操作, 关闭窗口 <br />
+              3. 使用 拼音 / 拼音首字母 过滤收藏夹标题 <br />
+              4. 重命名收藏夹: 收藏夹 - 右键菜单 - 重命名
+            </HelpInfo>
 
-          <Popover trigger={'click'} title={<ConfigPopoverContent />}>
-            <IconForConfig className='size-1.3em cursor-pointer' />
-          </Popover>
+            <Popover trigger={'click'} title={<ConfigPopoverContent />}>
+              <IconForConfig className='size-1.3em cursor-pointer' />
+            </Popover>
 
-          <Input
-            className='ml-2 w-215px'
-            allowClear
-            placeholder='过滤: 支持拼音 / 拼音首字母'
-            value={filterText}
-            onChange={(e) => setFilterText(e.target.value)}
-            spellCheck={false}
-          />
-          {!!filterText && (
-            <span className='ml-5px'>
-              <span className={clsx({ 'text-red': folders.length && !foldersForRender.length })}>
-                {foldersForRender.length}
-              </span>{' '}
-              / <span>{folders.length}</span>
-            </span>
-          )}
-
-          {needFavFolderOrderSwitcher && (
-            <FavFolderOrderSwitcher
-              // size='middle'
-              value={favFolderOrder}
-              onChange={(v) => (localStore.favFolderOrder = v)}
+            <Input
+              className='ml-2 w-215px'
+              allowClear
+              placeholder='过滤: 支持拼音 / 拼音首字母'
+              value={filterText}
+              onChange={(e) => setFilterText(e.target.value)}
+              spellCheck={false}
             />
-          )}
+            {!!filterText && (
+              <span className='ml-5px'>
+                <span className={clsx({ 'text-red': folders.length && !foldersForRender.length })}>
+                  {foldersForRender.length}
+                </span>{' '}
+                / <span>{folders.length}</span>
+              </span>
+            )}
 
-          <Checkbox
-            checked={usingSingleSelect}
-            onChange={(e) => handleSingleSelectChange(e.target.checked)}
-            disabled={singleSelect !== undefined} // disabled when explicit specified
-            styles={{ label: { paddingInline: '6px 0' } }}
-          >
-            <AntdTooltip title={explainForFlag('单选: 只允许选择一个目标收藏夹', '多选: 可多选目标收藏夹')}>
-              单选
-            </AntdTooltip>
-          </Checkbox>
-
-          {/* 多选时: 提供清除按钮 */}
-          {!usingSingleSelect && (
-            <AntdTooltip title='清除已选'>
-              <IconParkOutlineClear
-                className={clsx('size-1.3em cursor-pointer', !selectedFolderIdsSet.size && 'opacity-50')}
-                onClick={() => {
-                  if (!selectedFolderIdsSet.size) return
-                  setSelectedFolderIdsSet(new Set())
-                }}
-              />
-            </AntdTooltip>
-          )}
-        </div>
-        <ModalClose onClick={onHide} />
-      </div>
-
-      <div className={clsx(BaseModalClassNames.modalBody)}>
-        <Spin
-          spinning={$updateFoldersReq.loading || $pickOkActionReq.loading || $modifyOkActionReq.loading}
-          indicator={antSpinIndicator}
-        >
-          <div className='grid grid-cols-[repeat(auto-fill,minmax(225px,1fr))] mb-10px min-h-100px content-start items-center gap-10px pr-18px'>
-            {foldersForRender.length ? (
-              foldersForRender.map((f) => {
-                const isSourceFolder = mode === 'modify' && modifyInitialSelectedIdsSet.has(f.id)
-                const active = selectedFolderIdsSet.has(f.id)
-                const handleClick = () => {
-                  if (usingSingleSelect) {
-                    if (allowEmptyResult && active) {
-                      // toggle
-                      setSelectedFolderIdsSet(new Set())
-                    } else {
-                      setSelectedFolderIdsSet(new Set([f.id]))
-                    }
-                  } else {
-                    // toggle value inside `selectedFolderIdsSet`
-                    setSelectedFolderIdsSet((set) => {
-                      set.has(f.id) ? set.delete(f.id) : set.add(f.id)
-                      return new Set(set)
-                    })
-                  }
-                }
-                const handlePopoverOpenChange = (open: boolean) => {
-                  if (open) {
-                    renamePopoverOpenedSetHandle.add(f.id)
-                  } else {
-                    renamePopoverOpenedSetHandle.remove(f.id)
-                  }
-                }
-                return (
-                  <FavFolderItem
-                    key={f.id}
-                    f={f}
-                    active={active}
-                    isSourceFolder={isSourceFolder}
-                    onClick={handleClick}
-                    onPopoverOpenChange={handlePopoverOpenChange}
-                  />
-                )
-              })
-            ) : (
-              <Empty
-                className='grid-col-span-full'
-                image={Empty.PRESENTED_IMAGE_SIMPLE}
-                description='过滤结果为空，请检查过滤词！'
+            {needFavFolderOrderSwitcher && (
+              <FavFolderOrderSwitcher
+                // size='middle'
+                value={favFolderOrder}
+                onChange={(v) => (localStore.favFolderOrder = v)}
               />
             )}
+
+            <RefreshFavFoldersButton $req={$updateFoldersReq} />
+
+            <Checkbox
+              checked={usingSingleSelect}
+              onChange={(e) => handleSingleSelectChange(e.target.checked)}
+              disabled={singleSelect !== undefined} // disabled when explicit specified
+              styles={{ label: { paddingInline: '6px 0' } }}
+            >
+              <AntdTooltip title={explainForFlag('单选: 只允许选择一个目标收藏夹', '多选: 可多选目标收藏夹')}>
+                单选
+              </AntdTooltip>
+            </Checkbox>
+
+            {/* 多选时: 提供清除按钮 */}
+            {!usingSingleSelect && (
+              <AntdTooltip title='清除已选'>
+                <IconParkOutlineClear
+                  className={clsx('size-1.3em cursor-pointer', !selectedFolderIdsSet.size && 'opacity-50')}
+                  onClick={() => {
+                    if (!selectedFolderIdsSet.size) return
+                    setSelectedFolderIdsSet(new Set())
+                  }}
+                />
+              </AntdTooltip>
+            )}
           </div>
-        </Spin>
-      </div>
-
-      <div className='mt-2 flex items-center justify-between'>
-        <div className='flex-v-center gap-x-10px'>
-          <NewFavFolderButton
-            popoverOpenState={newFavFolderPopoverOpenState}
-            onCreateNewSuccess={async (newFolderId) => {
-              // refresh folders
-              await $updateFoldersReq.runAsync(true)
-              // select newly created folder
-              if (usingSingleSelect) {
-                setSelectedFolderIdsSet(new Set([newFolderId]))
-              } else {
-                setSelectedFolderIdsSet((set) => {
-                  set.add(newFolderId)
-                  return new Set(set)
-                })
-              }
-            }}
-          />
-
-          <a href={`https://space.bilibili.com/${getUid()}/favlist`} target='_blank' className='flex-v-center gap-x-1'>
-            <IconForOpenExternalLink className='size-1.1em' />
-            去个人空间管理收藏夹
-          </a>
+          <ModalClose onClick={onHide} />
         </div>
 
-        <div className='flex-v-center gap-x-10px'>
-          <Button onClick={onHide}>取消</Button>
-          <Button
-            type='primary'
-            onClick={onOk}
-            loading={$pickOkActionReq.loading || $modifyOkActionReq.loading}
-            disabled={okButtonDisabled}
+        <div className={clsx(BaseModalClassNames.modalBody)}>
+          <Spin
+            spinning={$updateFoldersReq.loading || $pickOkActionReq.loading || $modifyOkActionReq.loading}
+            indicator={antSpinIndicator}
           >
-            确定
-          </Button>
+            <div className='grid grid-cols-[repeat(auto-fill,minmax(225px,1fr))] mb-10px min-h-100px content-start items-center gap-10px pr-18px'>
+              {foldersForRender.length ? (
+                foldersForRender.map((f) => {
+                  const isSourceFolder = mode === 'modify' && modifyInitialSelectedIdsSet.has(f.id)
+                  const active = selectedFolderIdsSet.has(f.id)
+                  const handleClick = () => {
+                    if (usingSingleSelect) {
+                      if (allowEmptyResult && active) {
+                        // toggle
+                        setSelectedFolderIdsSet(new Set())
+                      } else {
+                        setSelectedFolderIdsSet(new Set([f.id]))
+                      }
+                    } else {
+                      // toggle value inside `selectedFolderIdsSet`
+                      setSelectedFolderIdsSet((set) => {
+                        set.has(f.id) ? set.delete(f.id) : set.add(f.id)
+                        return new Set(set)
+                      })
+                    }
+                  }
+                  const handlePopoverOpenChange = (open: boolean) => {
+                    if (open) {
+                      renamePopoverOpenedSetHandle.add(f.id)
+                    } else {
+                      renamePopoverOpenedSetHandle.remove(f.id)
+                    }
+                  }
+                  return (
+                    <FavFolderItem
+                      key={f.id}
+                      f={f}
+                      active={active}
+                      isSourceFolder={isSourceFolder}
+                      onClick={handleClick}
+                      onPopoverOpenChange={handlePopoverOpenChange}
+                    />
+                  )
+                })
+              ) : (
+                <Empty
+                  className='grid-col-span-full'
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  description='过滤结果为空，请检查过滤词！'
+                />
+              )}
+            </div>
+          </Spin>
         </div>
-      </div>
+
+        <div className='mt-2 flex items-center justify-between'>
+          <div className='flex-v-center gap-x-10px'>
+            <NewFavFolderButton
+              popoverOpenState={newFavFolderPopoverOpenState}
+              onCreateNewSuccess={async (newFolderId) => {
+                // refresh folders
+                await $updateFoldersReq.runAsync(true)
+                // select newly created folder
+                if (usingSingleSelect) {
+                  setSelectedFolderIdsSet(new Set([newFolderId]))
+                } else {
+                  setSelectedFolderIdsSet((set) => {
+                    set.add(newFolderId)
+                    return new Set(set)
+                  })
+                }
+              }}
+            />
+
+            <a
+              href={`https://space.bilibili.com/${getUid()}/favlist`}
+              target='_blank'
+              className='flex-v-center gap-x-1'
+            >
+              <IconForOpenExternalLink className='size-1.1em' />
+              去个人空间管理收藏夹
+            </a>
+          </div>
+
+          <div className='flex-v-center gap-x-10px'>
+            <Button onClick={onHide}>取消</Button>
+            <Button
+              type='primary'
+              onClick={onOk}
+              loading={$pickOkActionReq.loading || $modifyOkActionReq.loading}
+              disabled={okButtonDisabled}
+            >
+              确定
+            </Button>
+          </div>
+        </div>
+      </ConfigProvider>
     </BaseModal>
   )
 }

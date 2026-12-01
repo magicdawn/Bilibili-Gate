@@ -243,8 +243,7 @@ async function updateUpList(force = false) {
 async function updateGroups(force = false) {
   {
     const { followGroup, whenViewAll } = settings.dynamicFeed
-    const enabled =
-      followGroup.enabled || !!whenViewAll.hideIds.filter((x) => x.startsWith(DF_SELECTED_KEY_PREFIX_GROUP)).length
+    const enabled = followGroup.enabled || whenViewAll.hideIds.some((x) => x.startsWith(DF_SELECTED_KEY_PREFIX_GROUP))
     if (!enabled) return
   }
 

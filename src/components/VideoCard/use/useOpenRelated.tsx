@@ -135,9 +135,7 @@ export function useOpenRelated({
   }, [])
 
   const conditionalOpenMenus: AntMenuItem[] = useMemo(() => {
-    return Object.values(Mode).filter(
-      (mode) => typeof ModeConfig[mode].enabled === 'boolean' && ModeConfig[mode].enabled,
-    ).length
+    return Object.values(Mode).some((mode) => typeof ModeConfig[mode].enabled === 'boolean' && ModeConfig[mode].enabled)
       ? Object.values(EVideoLinkOpenMode)
           .filter((mode) => typeof ModeConfig[mode].enabled === 'boolean' && ModeConfig[mode].enabled)
           .map((mode) => {

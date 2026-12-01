@@ -1,10 +1,12 @@
 import { useHotkey } from '@tanstack/react-hotkeys'
-import { useUnmount } from 'ahooks'
+import { useRequest, useUnmount } from 'ahooks'
 import { Button, Popover, type ButtonProps } from 'antd'
 import { useState, type ComponentProps, type Dispatch, type SetStateAction } from 'react'
 import { useUnoMerge } from 'unocss-merge/react'
 import { antMessage } from '$modules/antd'
-import { IconForPlus } from '$modules/icon'
+import { AntdTooltip } from '$modules/antd/custom'
+import { IconForLoading, IconForPlus, IconForReload } from '$modules/icon'
+import { updateFavFolderList } from '$modules/rec-services/fav/store'
 import { NewFavFolderPopover } from './fav-folder-popovers'
 
 export function NewFavFolderButton({
@@ -45,5 +47,27 @@ export function NewFavFolderButton({
         新建收藏夹
       </Button>
     </Popover>
+  )
+}
+
+export function useUpdateFavFoldersRequest() {
+  return useRequest(updateFavFolderList, { manual: true })
+}
+
+export type UpdateFavFoldersRequest = ReturnType<typeof useUpdateFavFoldersRequest>
+
+export function RefreshFavFoldersButton({ $req }: { $req?: UpdateFavFoldersRequest }) {
+  const $localReq = useUpdateFavFoldersRequest()
+  const $usingReq = $req ?? $localReq
+  const { loading, run } = $usingReq
+  const clsIcon = 'icon-only-round-button size-1.2em cursor-pointer'
+  return (
+    <AntdTooltip title='刷新收藏夹列表'>
+      {loading ? (
+        <IconForLoading className={clsIcon} />
+      ) : (
+        <IconForReload className={clsIcon} onClick={() => run(true)} />
+      )}
+    </AntdTooltip>
   )
 }
