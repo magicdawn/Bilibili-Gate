@@ -18,9 +18,8 @@ import { getIdbCache, wrapWithIdbCache } from '$utility/idb'
 import toast from '$utility/toast'
 import { FavItemsOrder, handleItemsOrder } from '../fav-enum'
 import { formatFavFolderPlaylistUrl, formatFavFolderSelfSpaceUrl } from '../fav-url'
-import { isFavFolderPrivate } from '../fav-util'
+import { FavFolderIcon } from '../fav-util'
 import { favStore, updateFavFolderList, updateFavFolderMediaCount, updateFavList } from '../store'
-import { IconForPrivateFolder, IconForPublicFolder } from '../views'
 import { FavItemsOrderSwitcher } from '../views/fav-items-order'
 import { FAV_PAGE_SIZE } from './_base'
 import type { SetNonNullable } from 'type-fest'
@@ -44,7 +43,7 @@ export function FavFolderSeparator({ service }: { service: FavFolderBasicService
   return (
     <div className='col-span-full mb-15px mt-5px flex flex-col gap-y-10px'>
       <div className='flex-v-center gap-x-1 text-1.6em'>
-        {isFavFolderPrivate(folderAttr) ? <IconForPrivateFolder /> : <IconForPublicFolder />}
+        <FavFolderIcon attr={folderAttr} />
         收藏夹 · {folderTitle}
       </div>
       <div className='flex-v-center gap-x-10px'>

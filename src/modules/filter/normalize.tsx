@@ -9,8 +9,8 @@ import { EApiType, ELiveStatus } from '$enums'
 import { AntdTooltip } from '$modules/antd/custom'
 import { IconForChargeOnly } from '$modules/icon'
 import { normalizeDynamicFeedItem } from '$modules/rec-services/dynamic-feed/api/df-normalize'
-import { isFavFolderPrivate } from '$modules/rec-services/fav/fav-util'
-import { IconForCollection, IconForPrivateFolder, IconForPublicFolder } from '$modules/rec-services/fav/views'
+import { decodeFavFolderAttr } from '$modules/rec-services/fav/fav-util'
+import { IconForCollection } from '$modules/rec-services/fav/views'
 import {
   ApiDtToDeviceTypeStringMap,
   buildHistoryItemUrl,
@@ -376,12 +376,7 @@ function apiWatchlaterAdapter(item: WatchlaterItemExtend): IVideoCardData {
 
 function apiFavAdapter(item: FavItemExtend): IVideoCardData {
   const belongsToTitle = item.from === 'fav-folder' ? item.folder.title : item.collection.title
-  const Icon =
-    item.from === 'fav-folder'
-      ? isFavFolderPrivate(item.folder.attr)
-        ? IconForPrivateFolder
-        : IconForPublicFolder
-      : IconForCollection
+  const Icon = item.from === 'fav-folder' ? decodeFavFolderAttr(item.folder.attr).IconComponent : IconForCollection
   const title = NestedTitleHelper.buildTitle(belongsToTitle, item.title)
   const titleRender = NestedTitleHelper.buildTitleReactNode(Icon, belongsToTitle, item.title)
 

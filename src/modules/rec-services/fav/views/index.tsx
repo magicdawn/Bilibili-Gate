@@ -22,15 +22,13 @@ import { sortListByName } from '$utility/sort'
 import { proxyWithLocalStorage } from '$utility/valtio'
 import { usePopupContainer } from '../../_base'
 import { dropdownMenuStyle } from '../../_shared'
-import { decodeFavFolderAttr, isFavFolderPrivate } from '../fav-util'
+import { FavFolderIcon } from '../fav-util'
 import { favStore, updateFavList, type FavStore } from '../store'
 import type { TransferDirection } from 'antd/es/transfer'
 import type { FavAllService } from '../service/fav-all'
 import type { FavFolderBasicService } from '../service/fav-folder'
 
 export const IconForAll = IconLucideList
-export const IconForPrivateFolder = IconLucideFolderLock
-export const IconForPublicFolder = IconLucideFolder
 export const IconForCollection = IconIonLayersOutline
 
 const viewLocalStore = proxyWithLocalStorage(
@@ -64,13 +62,8 @@ function useScopeMenus(parentView: 'sidebarView' | 'tabbarView', extraOnMenuItem
         _folders = sortFavFolders(folders, sidebarFavFolderOrder)
       }
       const subMenus: AntMenuItem[] = _folders.map((f) => {
-        const { isPrivate } = decodeFavFolderAttr(f.attr)
         const key: FavStore['selectedKey'] = `fav-folder:${f.id}`
-        const icon = isPrivate ? (
-          <IconForPrivateFolder title='私密收藏夹' />
-        ) : (
-          <IconForPublicFolder title='公开收藏夹' />
-        )
+        const icon = <FavFolderIcon attr={f.attr} />
         const label = `${f.title} (${f.media_count})`
         return {
           key,
@@ -197,11 +190,7 @@ export function FavTabbarView({ extraContent }: { extraContent?: ReactNode }) {
 
   const dropdownButtonClassName = 'relative top-[-0.5px] size-15px'
   const dropdownButtonIcon = selectedFavFolder ? (
-    isFavFolderPrivate(selectedFavFolder.attr) ? (
-      <IconForPrivateFolder className={dropdownButtonClassName} />
-    ) : (
-      <IconForPublicFolder className={dropdownButtonClassName} />
-    )
+    <FavFolderIcon attr={selectedFavFolder.attr} className={dropdownButtonClassName} />
   ) : selectedFavCollection ? (
     <IconForCollection className={dropdownButtonClassName} />
   ) : (
