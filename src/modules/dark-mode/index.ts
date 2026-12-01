@@ -29,7 +29,7 @@ export const DarkModeConfig = {
     isTrigger: (el) => {
       const a = el.closest('.avatar-panel-popover a.single-link-item')
       if (!a) return false
-      return Array.from(a.querySelectorAll('.link-title span')).some((span) =>
+      return !!Array.from(a.querySelectorAll('.link-title span')).find((span) =>
         ['深色', '浅色'].includes(span.textContent || ''),
       )
     },

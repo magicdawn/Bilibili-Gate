@@ -166,7 +166,7 @@ export function useLargePreviewRelated({
     if (!delayMs) {
       showBy('hover', triggerEl)
     } else {
-      enterTimer.current = setTimeout(showBy, delayMs, 'hover', triggerEl)
+      enterTimer.current = setTimeout(() => showBy('hover', triggerEl), delayMs)
     }
   })
   const handleMouseLeave = useMemoizedFn((triggerEl: TriggerElement) => {

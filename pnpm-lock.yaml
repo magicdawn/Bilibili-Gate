@@ -337,8 +337,8 @@ importers:
         specifier: ^2.2.563
         version: 2.2.563
       '@magicdawn/eslint-config':
-        specifier: ^1.7.0
-        version: 1.7.0(ede781ce8b6b5d5f69f8514d563964c2)
+        specifier: github:magicdawn/eslint-config#dist
+        version: https://codeload.github.com/magicdawn/eslint-config/tar.gz/f18c7263323c80dd479002abfd0626ac72e46110(ede781ce8b6b5d5f69f8514d563964c2)
       '@rolldown/plugin-babel':
         specifier: ^0.3.2
         version: 0.3.2(@babel/core@8.1.4)(@babel/runtime@8.0.0)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.27.7)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(yaml@2.9.1))
@@ -1224,8 +1224,9 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@magicdawn/eslint-config@1.7.0':
-    resolution: {integrity: sha512-0Z49TJOpg6yEtvrdY1uZLcTgoI7IdiFfv1bYAW5Ve9mymMFy01Vz5rEfMQFcOaAmO5QWzGMezSAqPSmPxpFt8g==}
+  '@magicdawn/eslint-config@https://codeload.github.com/magicdawn/eslint-config/tar.gz/f18c7263323c80dd479002abfd0626ac72e46110':
+    resolution: {gitHosted: true, integrity: sha512-PwDF5LUFoH6+fZYTU5mXQPg1d4FSw4jiUe8Ts+5D60RYLXNDN3Ep3rlpVb8ircHezunqOt7k/hyWqwTWrOd+7Q==, tarball: https://codeload.github.com/magicdawn/eslint-config/tar.gz/f18c7263323c80dd479002abfd0626ac72e46110}
+    version: 1.7.0-7-gd27a5c1
     peerDependencies:
       '@unocss/eslint-plugin': ^66.12.0
       eslint: ^10 || ^9
@@ -6842,7 +6843,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@magicdawn/eslint-config@1.7.0(ede781ce8b6b5d5f69f8514d563964c2)':
+  '@magicdawn/eslint-config@https://codeload.github.com/magicdawn/eslint-config/tar.gz/f18c7263323c80dd479002abfd0626ac72e46110(ede781ce8b6b5d5f69f8514d563964c2)':
     dependencies:
       '@sxzz/eslint-config': 8.9.2(ede781ce8b6b5d5f69f8514d563964c2)
       es-toolkit: 1.53.2

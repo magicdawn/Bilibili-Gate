@@ -79,7 +79,7 @@
     "@commitlint/types": "^21.3.0",
     "@emotion/babel-plugin": "^11.13.5",
     "@iconify/json": "^2.2.563",
-    "@magicdawn/eslint-config": "^1.7.0",
+    "@magicdawn/eslint-config": "github:magicdawn/eslint-config#dist",
     "@rolldown/plugin-babel": "^0.3.2",
     "@rolldown/plugin-emotion": "^0.2.0",
     "@styled/typescript-styled-plugin": "^1.1.1",
