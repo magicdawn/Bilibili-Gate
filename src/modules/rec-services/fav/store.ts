@@ -1,5 +1,6 @@
 /* eslint-disable require-await */
 
+import { queryOptions } from '@tanstack/react-query'
 import { isNil, pick } from 'es-toolkit'
 import ms from 'ms'
 import { pLimit } from 'promise.map'
@@ -7,6 +8,7 @@ import { proxy } from 'valtio'
 import { subscribeKey } from 'valtio/utils'
 import { baseDebug, IN_BILIBILI_HOMEPAGE } from '$common'
 import { IN_BILIBILI_VIDEO_PLAY_PAGE } from '$main/video-play-page/util'
+import { observeQuery, queryClient } from '$tanstack-query'
 import { reusePendingPromise } from '$utility/async'
 import { setPageTitle } from '$utility/dom'
 import { proxyMapWithGmStorage, subscribeOnKeys } from '$utility/valtio'
@@ -148,6 +150,17 @@ export function updateFavFolderMediaCount(targetFavFolderId: number, count: numb
 export function updateFavList(force = false) {
   return Promise.all([updateFavFolderList(force), updateFavCollectionList(force)])
 }
+
+export const favFoldersQueryOptions = queryOptions({
+  queryKey: ['fav-folders'],
+  queryFn: fetchAllFavFolders,
+  refetchOnMount: true,
+  refetchOnReconnect: false,
+  refetchOnWindowFocus: true,
+})
+observeQuery(queryClient, favFoldersQueryOptions, (folders) => {
+  //
+})
 
 const _updateFavFolderList = reusePendingPromise(async () => {
   const folders = await fetchAllFavFolders()
