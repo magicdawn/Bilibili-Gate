@@ -1,4 +1,4 @@
-import { formatForDisplay, type DisplayHotkey } from '@tanstack/react-hotkeys'
+import { useFormatForDisplay, type DisplayHotkey } from '@tanstack/react-hotkeys'
 import { useMemo, type ComponentProps } from 'react'
 import { useUnoMerge } from 'unocss-merge/react'
 
@@ -10,6 +10,7 @@ export function HotkeyDisplay({
   className,
   ...restProps
 }: Omit<ComponentProps<'kbd'>, 'children'> & { k: DisplayHotkey }) {
+  const formatForDisplay = useFormatForDisplay()
   const content = useMemo(() => formatForDisplay(k), [k])
   return (
     <kbd {...restProps} className={useUnoMerge(kbdClassName, className)}>

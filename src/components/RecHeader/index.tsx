@@ -68,9 +68,9 @@ export function RecHeader({ tab, leftSlot, rightSlot, shortcutEnabled, ref }: Re
 
   // `shift+,`: open ModalSettings
   useHotkey(
-    { shift: true, key: '<' },
+    'Shift+[Comma]',
     toggleModalSettings,
-    { eventType: 'keyup' }, // keydown 与 Bilibili-Evolved 不能一起工作, 不知道为什么
+    { capture: true }, // Q: why capture:true;  A: make this works with Bilibili-Evolved enabled
   )
   // `shift+m`: toggle multi-select
   useHotkey(

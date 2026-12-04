@@ -55,8 +55,8 @@ export function SpaceUploadTabbarView() {
   // shift+/
   const searchRef = useRef<ComponentRef<typeof Input>>(null)
   const shortcutEnabled = usePlainShortcutEnabled()
-  useHotkey({ shift: true, key: '?' }, (e) => searchRef.current?.focus(), {
-    eventType: 'keyup', // work with Bilibili-Evolved
+  useHotkey('Shift+[Slash]', (e) => searchRef.current?.focus(), {
+    capture: true, // work with Bilibili-Evolved
     enabled: shortcutEnabled,
   })
   useHotkey('Escape', (e) => searchRef.current?.blur(), {
