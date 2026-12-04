@@ -1,7 +1,7 @@
 {
   "name": "bilibili-gate",
   "type": "module",
-  "version": "0.35.11",
+  "version": "0.35.12",
   "private": true,
   "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9",
   "license": "MIT",
