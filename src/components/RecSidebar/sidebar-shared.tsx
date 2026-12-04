@@ -41,7 +41,7 @@ export function useSidebarVisible(tab: ETab | undefined): boolean {
   }, [tab, enableSidebar, hotSubTab, insideModal, usingTwoColumnMode])
 }
 
-export function useRevealMenuSelectedKey(menuItems: AntMenuItem[], selectedKey: string) {
+export function useRevealMenuSelectedKey(menuItems: AntMenuItem[], selectedKey: string, autoReveal: boolean) {
   const menuRef = useRef<ComponentRef<typeof Menu>>(null)
 
   const revealSelected = useMemoizedFn((key?: string) => {
@@ -64,8 +64,14 @@ export function useRevealMenuSelectedKey(menuItems: AntMenuItem[], selectedKey: 
       scrollCalled.current = true
     }
   })
-  useMount(() => checkAndScroll())
-  useUpdateEffect(() => checkAndScroll(), [menuItems])
+  useMount(() => {
+    if (!autoReveal) return
+    checkAndScroll()
+  })
+  useUpdateEffect(() => {
+    if (!autoReveal) return
+    checkAndScroll()
+  }, [menuItems])
 
   return { menuRef, revealSelected }
 }

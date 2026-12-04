@@ -237,7 +237,7 @@ export function DynamicFeedTabbarView() {
 export function DynamicFeedSidebarView() {
   const sidebarVisible = useSidebarVisible(ETab.DynamicFeed)
   const { menuItems, selectedKey, btnClear } = useScopeMenus('sidebar')
-  const { menuRef, revealSelected } = useRevealMenuSelectedKey(menuItems, selectedKey)
+  const { menuRef, revealSelected } = useRevealMenuSelectedKey(menuItems, selectedKey, true)
   const { recSharedEmitter } = useRecSelfContext()
   const { popoverTrigger, popoverContainerRef } = useSharedElements()
 

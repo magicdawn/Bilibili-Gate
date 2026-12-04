@@ -311,7 +311,8 @@ export function ViewingAllExcludeFolderConfig({
 
 export function FavSidebarView() {
   const { menuItems, selectedKey } = useScopeMenus('sidebarView')
-  const { menuRef } = useRevealMenuSelectedKey(menuItems, selectedKey)
+  const { autoReveal } = useSnapshot(settings.fav.sidebar)
+  const { menuRef } = useRevealMenuSelectedKey(menuItems, selectedKey, autoReveal)
   return (
     <>
       <Menu ref={menuRef} items={menuItems} selectedKeys={[selectedKey]} mode='inline' inlineIndent={10} />

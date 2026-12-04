@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.35.11",
   "private": true,
-  "packageManager": "pnpm@12.25.1+sha512.a6c677d7034d3d79af136f33db33cd6d4133d73fa565a06bd64a8f096d2537dd87a08d68e18ff377771ff51c18e2ec31be03b44670eb19e241890eae3aed016a",
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9",
   "license": "MIT",
   "scripts": {
     "prepare": "husky",
@@ -35,11 +35,11 @@
     "@emotion/css": "^11.13.5",
     "@emotion/react": "^11.14.0",
     "@mgdn/bvid": "^0.4.0",
-    "@tanstack/react-hotkeys": "^0.29.6",
+    "@tanstack/react-hotkeys": "^0.29.7",
     "@trim21/gm-fetch": "^0.3.0",
     "ahooks": "^3.11.0",
     "antd": "^6.7.2",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "better-result": "^3.0.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.23",
@@ -71,8 +71,8 @@
     "valtio-select": "^0.3.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.4",
-    "@babel/plugin-syntax-explicit-resource-management": "^7.29.7",
+    "@babel/core": "^8.1.5",
+    "@babel/plugin-syntax-explicit-resource-management": "^7.29.17",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/prompt-cli": "^21.3.0",

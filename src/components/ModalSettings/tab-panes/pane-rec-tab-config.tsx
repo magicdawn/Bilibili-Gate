@@ -116,6 +116,17 @@ export function TabPaneRecTabsConfig() {
                 label='添加分割线'
                 tooltip='顺序显示时, 按收藏夹添加分割线'
               />
+
+              <CheckboxSettingItem
+                configPath='fav.sidebar.autoReveal'
+                label='侧边栏: 自动滚动选中项'
+                tooltip={
+                  <>
+                    自动滚动侧边栏选中项到可视区域 <br />
+                    副作用: 切回收藏 Tab 时视频区可能不是在最顶部
+                  </>
+                }
+              />
             </div>
           </div>
 
