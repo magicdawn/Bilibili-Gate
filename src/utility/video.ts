@@ -1,13 +1,16 @@
 import dayjs from 'dayjs'
 import ms from 'ms'
 
+const msMinute = 60
+const msHour = msMinute * msMinute
+
 /**
  * '01:23' -> 83 (s)
  */
 export function parseDuration(d?: string) {
   if (!d) return 0
 
-  const units = [1, 60, 360]
+  const units = [1, msMinute, msHour]
   const splited = d.split(':').map(Number).reverse()
 
   const total = splited.reduce((total, cur, index) => {
@@ -20,9 +23,18 @@ export function parseDuration(d?: string) {
 /**
  * xx秒 -> xx:xx:xx
  */
-export function formatDuration(d?: number) {
+export function formatDuration(d?: number): string {
   d ||= 0
-  return dayjs.duration(d || 0, 'seconds').format(d >= 3600 ? 'HH:mm:ss' : 'mm:ss')
+  const pad = (num: number) => num.toString().padStart(2, '0')
+  if (d >= msHour) {
+    const hours = Math.floor(d / msHour)
+    const rest = d % msHour
+    return `${pad(hours)}:${formatDuration(rest)}`
+  } else {
+    const minutes = Math.floor(d / msMinute)
+    const seconds = d % msMinute
+    return `${pad(minutes)}:${pad(seconds)}`
+  }
 }
 
 export function formatCount(count?: number) {

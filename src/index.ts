@@ -10,22 +10,22 @@
  *     不见满街漂亮妹，哪个归得程序员？
  */
 
-import '$common/global.scss' // styles
+// styles
+import '$common/global.scss'
 import '$components/shared.module.scss'
 import '$components/RecGrid/video-grid.module.scss' // css modules 与 emtion 混用, 先 import 作为 base 的 css modules
 import 'virtual:uno.css'
-import '$modules/settings' // load config first
+// setups
+import '$modules/setup/dayjs'
+// load config first
+import '$modules/settings'
 
-import dayjs from 'dayjs'
-import duration from 'dayjs/plugin/duration'
 import { IN_BILIBILI_HOMEPAGE, IN_BILIBILI_SEARCH_PAGE, IN_BILIBILI_SPACE_PAGE } from '$common'
 import { initHomepage } from '$main/homepage'
 import { initSearchPage } from '$main/search-page'
 import { initSpacePage } from '$main/space-page'
 import { initVideoPlayPage } from '$main/video-play-page'
 import { IN_BILIBILI_VIDEO_PLAY_PAGE } from '$main/video-play-page/util'
-
-dayjs.extend(duration)
 
 void (function main() {
   if (IN_BILIBILI_HOMEPAGE) return initHomepage()

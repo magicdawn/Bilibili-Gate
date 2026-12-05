@@ -1,11 +1,21 @@
+import '$modules/setup/dayjs'
 import dayjs from 'dayjs'
 import { describe, expect, it } from 'vitest'
-import { formatCount, formatTimestamp, parseCount, parseDuration } from './video'
+import { formatCount, formatDuration, formatTimestamp, parseCount, parseDuration } from './video'
 
 describe.concurrent('$utility/video', () => {
   it('.parseDuration', () => {
     expect(parseDuration('01:23')).to.equal(83)
     expect(parseDuration('00:01:23')).to.equal(83)
+    expect(parseDuration('01:00:00')).to.equal(3600)
+    expect(parseDuration('2421:49')).toEqual(145309)
+  })
+
+  it('.formatDuration', () => {
+    expect(formatDuration(8)).toBe('00:08')
+    expect(formatDuration(83)).toBe('01:23')
+    expect(formatDuration(3600)).toBe('01:00:00')
+    expect(formatDuration(145309)).toBe('40:21:49')
   })
 
   it('.parseCount', () => {
