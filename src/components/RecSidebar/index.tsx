@@ -47,6 +47,7 @@ export function RecSidebar({
   const usingClassName = useUnoMerge(
     'h-fit max-w-250px w-max flex-none overflow-x-hidden overflow-y-auto b-1px b-gate-border rounded-15px b-solid',
     useTabExtraClassName(tab),
+    'dark:bg-[#202020]', // #202020 is value of current value of `var(--ant-menu-item-bg)` on currentBgBase
     propClassName,
   )
 

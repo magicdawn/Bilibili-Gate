@@ -36,3 +36,4 @@
 - [x] multiselect leave promote
 - [x] blocked card: 右键菜单可以打开视频, 可以在视频页删除稍后再看，收藏状态。不必临时撤销 block
 - [x] ModalFavManager: create new folder, rename folder
+- [x] dynamic-feed sidebar + dark-mode: bg issue
