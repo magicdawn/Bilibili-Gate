@@ -148,11 +148,10 @@ export function useShortcut({
     [
       // by 1
       { hotkey: 'ArrowLeft', callback: addActiveIndex(-1) },
-      { hotkey: 'ArrowRight', callback: addActiveIndex(1) },
+      { hotkey: 'ArrowRight', callback: addActiveIndex(1), options: { capture: true } },
       { hotkey: 'Shift+Tab', callback: addActiveIndex(-1) },
       { hotkey: 'Tab', callback: addActiveIndex(1) },
-      // by row
-      // 不使用 getColCount 是因为, Separator 类型导致有空的位置
+      // by row: 不使用 getColCount 是因为, Separator 类型导致有空的位置
       { hotkey: 'ArrowUp', callback: addActiveIndex('up') },
       { hotkey: 'ArrowDown', callback: addActiveIndex('down') },
       // clear
