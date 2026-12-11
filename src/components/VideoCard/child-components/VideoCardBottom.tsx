@@ -294,11 +294,11 @@ export const VideoCardBottom = memo(function ({
   let avatarAddon: ReactNode
   const clsAddonIcon = 'absolute bottom-0 right-0 size-12px rounded-full bg-gate-primary color-white'
   if (isSelf) {
-    avatarAddon = <IconTablerUserCircle className={clsx(clsAddonIcon, 'size-14px')} />
+    avatarAddon = <IconTablerUserCircle className={clsx(clsAddonIcon, 'size-14px')} title='UP竟是我自己' />
   } else if (streaming) {
-    avatarAddon = <IconForLive active className={clsAddonIcon} />
+    avatarAddon = <IconForLive active className={clsAddonIcon} title='直播中' />
   } else if (followed) {
-    avatarAddon = <IconAnimatedChecked className={clsAddonIcon} />
+    avatarAddon = <IconAnimatedChecked className={clsAddonIcon} title='已关注' />
   }
 
   return (

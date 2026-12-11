@@ -88,6 +88,7 @@ export function IconForLive({
   width?: string | number
   height?: string | number
   className?: string
+  title?: string
 }) {
   if (active) {
     return <img {...props} src={LIVE_GIF} />
