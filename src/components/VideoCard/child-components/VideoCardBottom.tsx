@@ -89,14 +89,14 @@ export const VideoCardBottom = memo(function ({
   className,
   gridDisplayMode,
   followed,
-  handleVideoLinkClick,
+  onVideoLinkClick,
 }: {
   item: RecItemType
   cardData: IVideoCardData
   className?: string
   gridDisplayMode?: EGridDisplayMode
   followed: boolean
-  handleVideoLinkClick?: MouseEventHandler
+  onVideoLinkClick?: MouseEventHandler
 }) {
   const target = useLinkTarget()
   const displayingAsList = isDisplayAsList(gridDisplayMode)
@@ -348,7 +348,7 @@ export const VideoCardBottom = memo(function ({
           `}
         >
           <a
-            onClick={handleVideoLinkClick}
+            onClick={onVideoLinkClick}
             onContextMenu={showNativeContextMenuWhenAltKeyPressed}
             href={href}
             target={target}

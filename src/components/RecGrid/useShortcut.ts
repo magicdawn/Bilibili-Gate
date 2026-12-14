@@ -1,6 +1,6 @@
 import { useHotkeys, type UseHotkeyOptions } from '@tanstack/react-hotkeys'
 import { useMemoizedFn } from 'ahooks'
-import { useState, type RefObject } from 'react'
+import { useEffect, useState, type RefObject } from 'react'
 import { APP_CLS_CARD, APP_CLS_CARD_ACTIVE, appWarn } from '$common'
 import { EGridDisplayMode } from '$enums'
 import { settings } from '$modules/settings'
@@ -133,10 +133,10 @@ export function useShortcut({
     if (!shortcutEnabled) return
     setActiveIndex(undefined)
   }
-  const getActiveCardHandle = () => {
+  const getActiveCardHandle = useMemoizedFn(() => {
     if (!shortcutEnabled || typeof activeIndex !== 'number') return
     return videoCardRefs[activeIndex].current
-  }
+  })
 
   const hotkeyOptions = {
     enabled: shortcutEnabled, // set default `enabled` options
@@ -162,6 +162,16 @@ export function useShortcut({
       requireReset: false, // quick nav
     },
   )
+
+  useEffect(() => {
+    const handle = getActiveCardHandle()
+    if (handle) {
+      handle.focusOnCard()
+    } else {
+      document.body.tabIndex = -1 // for imperative focus
+      document.body.focus()
+    }
+  }, [activeIndex])
 
   // open
   useHotkeys(

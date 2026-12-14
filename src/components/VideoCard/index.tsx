@@ -86,6 +86,7 @@ export type VideoCardHandle = {
   triggerDislike: () => void
   startPreviewAnimation: () => void
   hotkeyPreviewAnimation: () => void
+  focusOnCard: () => void
 }
 
 export type VideoCardProps = ComponentPropsWithoutRef<'div'> & {
@@ -428,6 +429,11 @@ const VideoCardInner = memo(function VideoCardInner({
     largePreviewHandle,
   })
 
+  const handleVideoLinkClickWithExtraAction = useMemoizedFn<MouseEventHandler>((...args) => {
+    handleVideoLinkClick(...args)
+    focusOnCard()
+  })
+
   // 多选
   const { multiSelectBgEl, multiSelectEl, toggleMultiSelect } = useMultiSelectRelated({
     multiSelecting,
@@ -455,6 +461,9 @@ const VideoCardInner = memo(function VideoCardInner({
     largePreviewHandle.hide()
     onOpenWithMode()
   })
+  const focusOnCard = useMemoizedFn(() => {
+    cardRef.current?.focus()
+  })
   useImperativeHandle(ref, () => {
     return {
       open: onOpenWithMode,
@@ -464,6 +473,7 @@ const VideoCardInner = memo(function VideoCardInner({
       triggerDislike: onTriggerDislike,
       startPreviewAnimation: () => onStartPreviewAnimation(false),
       hotkeyPreviewAnimation: onHotkeyPreviewAnimation,
+      focusOnCard,
     }
   }, [
     onOpenWithMode,
@@ -473,6 +483,7 @@ const VideoCardInner = memo(function VideoCardInner({
     onTriggerDislike,
     onStartPreviewAnimation,
     onHotkeyPreviewAnimation,
+    focusOnCard,
   ])
 
   /**
@@ -660,7 +671,7 @@ const VideoCardInner = memo(function VideoCardInner({
         shouldMakeCoverClear && 'ring-1px ring-gate-border',
       )}
       css={[coverRoundCss, displayingAsList && displayAsListCss.cover]}
-      onClick={handleVideoLinkClick}
+      onClick={handleVideoLinkClickWithExtraAction}
       onContextMenu={(e) => {
         const handled = showNativeContextMenuWhenAltKeyPressed(e)
         if (handled) return
@@ -732,7 +743,7 @@ const VideoCardInner = memo(function VideoCardInner({
       cardData={cardData}
       gridDisplayMode={gridDisplayMode}
       followed={followed}
-      handleVideoLinkClick={multiSelecting ? toggleMultiSelect : handleVideoLinkClick}
+      onVideoLinkClick={multiSelecting ? toggleMultiSelect : handleVideoLinkClickWithExtraAction}
     />
   )
 
@@ -760,8 +771,9 @@ const VideoCardInner = memo(function VideoCardInner({
   function wrapCardWrapper(c: ReactNode) {
     return (
       <div
-        className='bili-video-card__wrap'
+        className='bili-video-card__wrap focus:outline-none'
         ref={cardRef}
+        tabIndex={-1} // for imperative focus
         css={[
           css`
             background-color: unset;
