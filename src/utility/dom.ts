@@ -100,44 +100,6 @@ export async function tryToRemove(
 }
 
 /**
- * from https://github.com/TanStack/hotkeys/blob/%40tanstack/react-hotkeys%400.4.1/packages/hotkeys/src/manager.utils.ts#L48
- * it's not exported
- */
-export function isInputElement(element: EventTarget | null): boolean {
-  if (!element) {
-    return false
-  }
-
-  if (element instanceof HTMLInputElement) {
-    const type = element.type.toLowerCase()
-    if (type === 'button' || type === 'submit' || type === 'reset') {
-      return false
-    }
-    return true
-  }
-
-  if (element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) {
-    return true
-  }
-
-  // Check for contenteditable elements (includes "true", "", "plaintext-only",
-  // and inherited contenteditable from ancestor elements)
-  if (element instanceof HTMLElement && element.isContentEditable) {
-    return true
-  }
-
-  return false
-}
-
-/**
- * input 输入中, 用于拦截快捷键处理
- */
-export function shouldDisableShortcut() {
-  if (isInputElement(document.activeElement)) return true
-  return false
-}
-
-/**
  * https://youmightnotneedjquery.com/#offset
  */
 export function getElementOffset(el: HTMLElement, rect?: DOMRect) {
@@ -162,7 +124,6 @@ export function whenIdle(options?: IdleRequestOptions): Promise<void> {
 }
 
 export let ORIGINAL_TITLE: string = ''
-
 export function setPageTitle(title: string) {
   // backup original title on first call
   if (!ORIGINAL_TITLE) {

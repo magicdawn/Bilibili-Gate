@@ -4,9 +4,10 @@ import { once } from 'es-toolkit'
 import { handleModifyFavItemToFolders, startModifyFavItemToTargetFolders } from '$components/ModalFavManager'
 import { globalEmitter } from '$main/shared'
 import { antMessage } from '$modules/antd'
+import { shouldDisableHotkey } from '$modules/hotkey/helper'
 import { UserFavApi } from '$modules/rec-services/fav/api'
 import { settings } from '$modules/settings'
-import { poll, shouldDisableShortcut } from '$utility/dom'
+import { poll } from '$utility/dom'
 import { getCurrentPageBvid } from './util'
 
 export async function setupCustomFavPicker() {
@@ -23,7 +24,7 @@ export async function setupCustomFavPicker() {
     (e) => {
       if (matchesKeyboardEvent(e, 'Shift+E') || (willUseCustomFavPicker() && matchesKeyboardEvent(e, 'E'))) {
         if (!getCurrentPageBvid()) return
-        if (shouldDisableShortcut()) return
+        if (shouldDisableHotkey()) return
         const target = e.target as HTMLElement
         if (target.closest('bili-comments')) return // emit from a <bili-comments> element
         e.stopImmediatePropagation()

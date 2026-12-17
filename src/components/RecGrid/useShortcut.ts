@@ -3,6 +3,7 @@ import { useMemoizedFn } from 'ahooks'
 import { useEffect, useState, type RefObject } from 'react'
 import { APP_CLS_CARD, APP_CLS_CARD_ACTIVE, appWarn } from '$common'
 import { EGridDisplayMode } from '$enums'
+import { shouldDisableHotkey } from '$modules/hotkey/helper'
 import { settings } from '$modules/settings'
 import { videoGrid } from './video-grid.module.scss'
 import type { VideoCardHandle } from '$components/VideoCard'
@@ -179,6 +180,7 @@ export function useShortcut({
       {
         hotkey: 'Enter',
         callback: (e) => {
+          if (shouldDisableHotkey()) return
           if (typeof activeIndex === 'number') {
             e.preventDefault()
             return videoCardRefs[activeIndex].current?.open()
@@ -189,6 +191,9 @@ export function useShortcut({
           }
         },
         options: {
+          ignoreInputs: false,
+          preventDefault: false,
+          stopPropagation: false,
           enabled:
             shortcutEnabled && (typeof activeIndex === 'number' || typeof activeLargePreviewItemIndex === 'number'),
         },
