@@ -46,7 +46,7 @@
     "emittery": "^2.2.0",
     "es-toolkit": "^1.54.0",
     "fast-sort-lens": "^1.0.2",
-    "framer-motion": "^12.43.0",
+    "framer-motion": "^15.0.3",
     "localforage": "^1.10.0",
     "memoize-one": "^7.0.0",
     "ms": "^2.1.3",

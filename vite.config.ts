@@ -112,8 +112,10 @@ export default defineConfig(({ command, mode }) => ({
 
     preprocessorOptions: {
       // `sass-embedded` for vite, `sass` for typed-scss-modules
+      // too many breaking changes in v2, https://github.com/sass/dart-sass/blob/main/CHANGELOG.md#200
+      // current keep using v1
       // https://sass-lang.com/documentation/breaking-changes/mixed-decls/
-      scss: {},
+      // scss: {},
     },
   },
 
