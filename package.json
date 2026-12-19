@@ -116,7 +116,7 @@
     "type-fest": "^6.0.3",
     "typed-query-selector": "^2.12.4",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-native": "npm:typescript@beta",
+    "typescript-native": "npm:typescript@latest",
     "unocss": "^66.14.0",
     "unplugin-auto-import": "^21.1.0",
     "unplugin-icons": "^24.0.1",
