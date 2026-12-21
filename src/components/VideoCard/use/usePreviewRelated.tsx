@@ -7,6 +7,7 @@ import { useRefBox, useRefStateBox, type RefBox, type RefStateBox } from '$commo
 import { settings } from '$modules/settings'
 import { minmax } from '$utility/num'
 import { PreviewImage, type PreviewImageRef } from '../child-components/PreviewImage'
+import { useCardHover } from './useCardHover'
 import type { RecSharedEmitter } from '$components/Recommends/rec.shared'
 import type { ImagePreviewData } from '../services'
 
@@ -71,9 +72,15 @@ export function usePreviewRelated({
     setMouseProgress(relativeX / width)
   }
 
-  useEventListener(
-    'mouseenter',
+  const hoverId = useRef(0)
+  const handleMouseLeave = useMemoizedFn(() => {
+    isHoveringBox.set(false)
+    isHoveringAfterDelayBox.set(false)
+  })
+  useCardHover(
+    videoPreviewWrapperRef,
     async (e) => {
+      const id = ++hoverId.current
       recSharedEmitter.emit('mouseenter', uniqId)
 
       isHoveringBox.set(true)
@@ -93,8 +100,8 @@ export function usePreviewRelated({
       // abnormal: bad network, already delay caused by network, so no wait again
       await Promise.all([p, delayPromise].filter(Boolean))
 
-      // mouse leave after delay
-      if (!isHoveringBox.val) return
+      // 快速离开再进入时，上一次悬浮的延迟或请求可能才刚结束。
+      if (!isHoveringBox.val || id !== hoverId.current) return
 
       // set delay flag
       isHoveringAfterDelayBox.set(true)
@@ -105,18 +112,12 @@ export function usePreviewRelated({
         onStartPreviewAnimation(true)
       }
     },
-    { target: videoPreviewWrapperRef },
+    handleMouseLeave,
   )
 
-  // mouseleave
-  const _mouseleaveAction = useMemoizedFn(() => {
-    isHoveringBox.set(false)
-    isHoveringAfterDelayBox.set(false)
-  })
-  useEventListener('mouseleave', _mouseleaveAction, { target: videoPreviewWrapperRef })
   useEmitterOn(recSharedEmitter, 'mouseenter', ({ data: srcUniqId }) => {
     if (srcUniqId === uniqId) return
-    _mouseleaveAction()
+    handleMouseLeave()
   })
 
   useEventListener(

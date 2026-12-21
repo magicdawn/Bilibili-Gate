@@ -68,6 +68,7 @@ import { showNativeContextMenuWhenAltKeyPressed, useContextMenus } from './conte
 import { clsZWatchedProgressBar, copyContent, displayAsListCss } from './index.shared'
 import { fetchImagePreviewData, isImagePreviewDataValid, type ImagePreviewData } from './services'
 import { StatItemDisplay } from './stat-item'
+import { useCardHover } from './use/useCardHover'
 import { useDislikeRelated } from './use/useDislikeRelated'
 import { useFavActionButton, useInitFavHandle } from './use/useFavRelated'
 import { useInitFollowedStatusContext } from './use/useFollowRelated'
@@ -139,6 +140,13 @@ export const VideoCard = memo(function VideoCard({
   const isBlockedCard = showingDislikeCard || showingBlacklistCard || showingBlockedCard
   const blockedCardCss = useBlockedCardCss(isBlockedCard)
 
+  const rootRef = useRef<HTMLDivElement>(null)
+  useCardHover(
+    rootRef,
+    () => rootRef.current?.setAttribute('data-card-hover', ''),
+    () => rootRef.current?.removeAttribute('data-card-hover'),
+  )
+
   const _className = clsx('bili-video-card', APP_CLS_CARD, { [APP_CLS_CARD_ACTIVE]: active }, 'relative', className)
   const _css = [
     baseCss,
@@ -148,7 +156,7 @@ export const VideoCard = memo(function VideoCard({
   ]
 
   return (
-    <div data-bvid={cardData?.bvid} style={style} className={_className} css={_css} {...restProps}>
+    <div ref={rootRef} data-bvid={cardData?.bvid} style={style} className={_className} css={_css} {...restProps}>
       {loading ? (
         <SkeletonCard loading={loading} />
       ) : (
@@ -641,7 +649,7 @@ const VideoCardInner = memo(function VideoCardInner({
         // hover variant: 不显示圆角
         cardUseBorder &&
           css`
-            ${clsVideoCardPrefix}:hover & {
+            ${clsVideoCardPrefix}[data-card-hover] & {
               border-bottom-left-radius: 0;
               border-bottom-right-radius: 0;
             }

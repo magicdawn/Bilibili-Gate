@@ -47,7 +47,7 @@ const Styles = {
 
 export const multiSelectedCss = css`
   ${Styles.activeBorder}
-  &:hover {
+  &[data-card-hover] {
     ${Styles.activeBorder}
   }
 `
@@ -68,7 +68,7 @@ export function useBlockedCardCss(isBlockedCard: boolean): CssProp {
 
       background-color: ${appBgValue};
       ${sepIdentifier}:  ${appBgLv1Value};
-      &:hover {
+      &[data-card-hover] {
         background-color: ${appBgLv1Value};
         ${sepIdentifier}: ${appBgLv2Value};
       }
@@ -108,7 +108,7 @@ export function useCardBorderCss(): CssProp {
         css`
           cursor: pointer;
           ${Styles.rounded}
-          &:hover {
+          &[data-card-hover] {
             ${Styles.bgLv1}
             ${Styles.normalBorder}
             ${useBoxShadow && Styles.activeBorder}

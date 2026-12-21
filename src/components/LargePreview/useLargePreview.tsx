@@ -23,6 +23,7 @@ import { settings } from '$modules/settings'
 import { classListToSelector } from '$utility/dom'
 import { VideoCardActionButton } from '../VideoCard/child-components/VideoCardActions'
 import { fetchVideoPreviewData, isVideoPreviewDataValid, type VideoPreviewData } from '../VideoCard/services'
+import { useCardHover } from '../VideoCard/use/useCardHover'
 import { getRecItemDimension } from '../VideoCard/use/useOpenRelated'
 import { LargePreview } from './index'
 import { RecoverableVideo } from './RecoverableVideo'
@@ -387,21 +388,16 @@ export function useLargePreviewRelated({
   // video-card as trigger
   const emptyRef = useRef<HTMLElement | null>(null)
   const target = videoCardAsTriggerRef || emptyRef
-  useEventListener(
-    'mouseenter',
+  useCardHover(
+    target,
     () => {
       if (!useVideoCardAsTrigger || !videoCardAsTriggerRef) return
       handleMouseEnter('video-card')
     },
-    { target },
-  )
-  useEventListener(
-    'mouseleave',
     () => {
       if (!useVideoCardAsTrigger || !videoCardAsTriggerRef) return
       handleMouseLeave('video-card')
     },
-    { target },
   )
 
   const largePreviewHandle: LargePreviewHandle = useMemo(
