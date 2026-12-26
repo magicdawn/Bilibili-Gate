@@ -1,8 +1,6 @@
 import { execSync } from 'node:child_process'
 import process from 'node:process'
-import babelPlugin from '@rolldown/plugin-babel'
 import emotion from '@rolldown/plugin-emotion'
-import typedScssModules from '@tsjam/typed-scss-modules'
 import react from '@vitejs/plugin-react'
 import postcssMediaMinmax from 'postcss-media-minmax'
 import UnoCSS from 'unocss/vite'
@@ -18,12 +16,6 @@ import packageJson from './package.json' with { type: 'json' }
 
 const { name: packageName, version: packageVersion } = packageJson
 const isDev = process.env.NODE_ENV === 'development'
-if (isDev) {
-  // only needed in dev mode
-  typedScssModules(`${import.meta.dirname}/src/**/{*.module.scss,_*.scss}`, {
-    watch: true,
-  })
-}
 
 // version
 let scriptVersion = packageVersion
@@ -81,13 +73,6 @@ if (isDev) {
   updateURL = `${baseUrl}${metaFileName}`
 }
 
-// use @vitejs/plugin-react in build
-// for use emotion babel plugin
-// https://emotion.sh/docs/babel#features-which-are-enabled-with-the-babel-plugin
-const babel = babelPlugin({
-  plugins: ['@emotion/babel-plugin'],
-})
-
 // https://vitejs.dev/config/
 export default defineConfig(({ command, mode }) => ({
   define: {
@@ -111,10 +96,8 @@ export default defineConfig(({ command, mode }) => ({
     },
 
     preprocessorOptions: {
-      // `sass-embedded` for vite, `sass` for typed-scss-modules
-      // too many breaking changes in v2, https://github.com/sass/dart-sass/blob/main/CHANGELOG.md#200
-      // current keep using v1
-      // https://sass-lang.com/documentation/breaking-changes/mixed-decls/
+      // `sass-embedded` for vite, sass-content-mapper
+      // v2 changes https://github.com/sass/dart-sass/blob/main/CHANGELOG.md#200
       // scss: {},
     },
   },

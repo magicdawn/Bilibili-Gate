@@ -60,3 +60,20 @@ useKeyPress(
 但在快捷键打开 new tab, 打开 pip window 的情况下, document keyup 事件无法触发, 无法 reset;
 造成需要按两次才能触发. https://github.com/magicdawn/Bilibili-Gate/issues/235
 默认值: lib 层: `false`, Provider 层; 需要 open/失去焦点 的场景需要明确 `requireReset: false`
+
+## emotion & babel
+
+```ts
+import emotion from '@rolldown/plugin-emotion'
+```
+
+or
+
+```ts
+import babelPlugin from '@rolldown/plugin-babel'
+
+// https://emotion.sh/docs/babel#features-which-are-enabled-with-the-babel-plugin
+const babel = babelPlugin({
+  plugins: ['@emotion/babel-plugin'],
+})
+```

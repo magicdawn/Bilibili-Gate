@@ -2,12 +2,7 @@
   "$schema": "https://turborepo.com/schema.json",
   "ui": "stream",
   "tasks": {
-    "build:scss": {
-      "inputs": ["src/**/*.scss"],
-      "outputs": ["src/**/*.scss.d.ts"],
-    },
     "_typecheck": {
-      "dependsOn": ["build:scss"],
       "inputs": ["tsconfig.json", "tsconfig.*.json", "src/**/*.{ts,tsx}", "*.ts"],
     },
     "_lint": {
@@ -19,7 +14,6 @@
       ],
     },
     "build:vite": {
-      "dependsOn": ["build:scss"],
       "env": ["RELEASE", "RELEASE_NIGHTLY", "MINIFY", "GHD_DESCRIBE", "CI", "KEEP_DIST"],
       "inputs": [
         "src/**/*.{ts,tsx}",
@@ -32,7 +26,6 @@
       "outputs": ["dist/*.user.js"],
     },
     "build:vite-raw": {
-      "dependsOn": ["build:scss"],
       "env": ["RELEASE", "RELEASE_NIGHTLY", "MINIFY", "GHD_DESCRIBE", "CI", "KEEP_DIST"],
       "inputs": [
         "src/**/*.{ts,tsx}",

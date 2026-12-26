@@ -34,5 +34,9 @@
     "noFallthroughCasesInSwitch": true,
     "noEmit": true,
     "plugins": [{ "name": "@styled/typescript-styled-plugin" }]
-  }
+  },
+  "contentMappers": [
+    // .scss
+    { "package": "sass-content-mapper", "options": { "localsConvention": "camelCaseOnly" } }
+  ]
 }
