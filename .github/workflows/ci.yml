@@ -54,7 +54,7 @@ jobs:
           key: turbo-cache-${{ runner.os }}
 
       # code check
-      - run: pnpm turbo build:scss _typecheck
+      - run: pnpm typecheck
 
       # test
       - run: pnpm test

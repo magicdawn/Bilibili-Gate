@@ -3,37 +3,38 @@
   "ui": "stream",
   "tasks": {
     "_typecheck": {
-      "inputs": ["tsconfig.json", "tsconfig.*.json", "src/**/*.{ts,tsx}", "*.ts"],
+      "inputs": ["tsconfig.json", "tsconfig.*.json", "src/**/*.{ts,tsx,scss}", "*.ts"],
     },
     "_lint": {
       "inputs": [
-        "src/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue,astro,svelte}",
         "tsconfig.json",
         "tsconfig.*.json",
         ".oxlintrc.json",
+        "eslint.config.ts",
+        "src/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,scss}",
       ],
     },
     "build:vite": {
       "env": ["RELEASE", "RELEASE_NIGHTLY", "MINIFY", "GHD_DESCRIBE", "CI", "KEEP_DIST"],
       "inputs": [
-        "src/**/*.{ts,tsx}",
         "tsconfig.json",
         "tsconfig.*.json",
         "vite.config.ts",
         "uno.config.ts",
         "package.json",
+        "src/**/*.{ts,tsx,scss}",
       ],
       "outputs": ["dist/*.user.js"],
     },
     "build:vite-raw": {
       "env": ["RELEASE", "RELEASE_NIGHTLY", "MINIFY", "GHD_DESCRIBE", "CI", "KEEP_DIST"],
       "inputs": [
-        "src/**/*.{ts,tsx}",
         "tsconfig.json",
         "tsconfig.*.json",
         "vite.config.ts",
         "uno.config.ts",
         "package.json",
+        "src/**/*.{ts,tsx,scss}",
       ],
       "outputs": ["dist/bilibili-gate.user.js"],
     },
