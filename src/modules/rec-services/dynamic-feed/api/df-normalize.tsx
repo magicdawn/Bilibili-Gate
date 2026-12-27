@@ -42,8 +42,8 @@ export function normalizeDynamicFeedItem(item: DynamicFeedItem): IVideoCardData 
 
   // what's this see https://github.com/magicdawn/Bilibili-Gate/issues/264
   const badgeFromAuthorIconLabel = (() => {
-    if (author.type !== AuthorType.Normal) return
-    if (!author.icon_badge?.text) return
+    if (author?.type !== AuthorType.Normal) return
+    if (!author?.icon_badge?.text) return
 
     const { text, icon } = author.icon_badge
     const iconNode = icon ? (
@@ -61,11 +61,11 @@ export function normalizeDynamicFeedItem(item: DynamicFeedItem): IVideoCardData 
   })()
 
   const sharedCardData = {
-    authorName: author.name,
-    authorFace: author.face,
-    authorMid: author.mid,
-    followed: Boolean(author.following),
-    pubts: author.pub_ts,
+    authorName: author?.name,
+    authorFace: author?.face,
+    authorMid: author?.mid,
+    followed: Boolean(author?.following),
+    pubts: author?.pub_ts,
 
     // 动态自身的 stat
     statItems: defineStatItems([
@@ -74,7 +74,7 @@ export function normalizeDynamicFeedItem(item: DynamicFeedItem): IVideoCardData 
       { field: 'dynamic-feed:forward', value: item.modules.module_stat?.forward.count },
     ]),
 
-    recommendReason: author.pub_action,
+    recommendReason: author?.pub_action,
   } as const satisfies Partial<IVideoCardData>
 
   const defineSingleDfCardBadge = (text: ReactNode, icon?: ReactNode) => {
@@ -170,9 +170,9 @@ export function normalizeDynamicFeedItem(item: DynamicFeedItem): IVideoCardData 
         { field: 'play', value: pgc.stat.play },
         { field: 'danmaku', value: pgc.stat.danmaku },
       ]),
-      cardBadges: defineSingleDfCardBadge(author.label), // e.g `纪录片`
-      pubts: author.pub_ts, // 0
-      pubdateDisplay: author.pub_time, // pub_ts 为 0, 不可用
+      cardBadges: defineSingleDfCardBadge(author?.label), // e.g `纪录片`
+      pubts: author?.pub_ts, // 0
+      pubdateDisplay: author?.pub_time, // pub_ts 为 0, 不可用
     }
   }
 
@@ -196,7 +196,7 @@ export function normalizeDynamicFeedItem(item: DynamicFeedItem): IVideoCardData 
       play: parseCount(ugc_season.stat.play),
       danmaku: parseCount(ugc_season.stat.danmaku),
 
-      recommendReason: author.pub_action,
+      recommendReason: author?.pub_action,
       cardBadges: defineSingleDfCardBadge('合集'),
 
       // AuthorTypeUgcSeason 里 mid 其实是 avid .... 不知道咋整

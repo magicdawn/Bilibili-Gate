@@ -48,7 +48,7 @@ export interface LikeIcon {
 }
 
 export interface DynamicFeedItemModules {
-  module_author: ModuleAuthor
+  module_author?: ModuleAuthor
   module_dynamic: PurpleModuleDynamic
   module_more?: ModuleMore
   module_stat?: ModuleStat // e.g forward `item.orig` has no `module_stat`

@@ -342,7 +342,7 @@ export class DynamicFeedRecService extends BaseTabService<AllowedItemType> {
       }
       if (this.config.minTs) {
         const minTs = this.config.minTs
-        const idx = rawItems.findIndex((x) => x.modules.module_author.pub_ts <= minTs)
+        const idx = rawItems.findIndex((x) => !!x.modules.module_author && x.modules.module_author.pub_ts <= minTs)
         if (idx !== -1) {
           this.hasMoreExceptQueue = false
           rawItems = rawItems.slice(0, idx + 1) // include minTs
@@ -359,7 +359,7 @@ export class DynamicFeedRecService extends BaseTabService<AllowedItemType> {
         if (!viewingSomeGroup) return true
         if (groupMergeTimelineService) return true // skip group-filter when loaded via groupMergeTimelineService
         if (!groupMids.size) return true
-        const mid = x.modules.module_author.mid
+        const mid = x.modules.module_author?.mid
         if (!mid) return true
         return groupMids.has(mid)
       }),
@@ -395,7 +395,7 @@ export class DynamicFeedRecService extends BaseTabService<AllowedItemType> {
         // 充电专属专栏、...
         const author = x.modules.module_author
         const isChargeOnly =
-          author.type === DynamicFeedEnums.AuthorType.Normal && author.icon_badge?.text === TEXT_CHARGE_ONLY
+          author?.type === DynamicFeedEnums.AuthorType.Normal && author.icon_badge?.text === TEXT_CHARGE_ONLY
         if (isChargeOnly) return false
 
         return true // default: keep all
@@ -432,7 +432,7 @@ export class DynamicFeedRecService extends BaseTabService<AllowedItemType> {
 
       // 在「全部」动态中隐藏 UP 的动态
       filter((x) => {
-        const mid = x.modules.module_author.mid
+        const mid = x.modules.module_author?.mid
         return this.viewingAll && this.viewingAllHideMids.size && mid
           ? !this.viewingAllHideMids.has(mid.toString())
           : true
@@ -493,8 +493,8 @@ export class DynamicFeedRecService extends BaseTabService<AllowedItemType> {
       upName === upMid.toString() &&
       items[0]
     ) {
-      const authorName = items[0].modules.module_author.name
-      const authorFace = items[0].modules.module_author.face
+      const authorName = items[0].modules.module_author?.name
+      const authorFace = items[0].modules.module_author?.face
       dfStore.upName = authorName
       dfStore.upFace = authorFace
     }
@@ -573,6 +573,7 @@ function insertIndexFinderViaPubTsRange(lower: number, upper: number) {
   return (items: AllowedItemType[]) => {
     return items.findIndex((x) => {
       if (x.api !== EApiType.DynamicFeed) return false
+      if (!x.modules.module_author) return false
       const pubTs = x.modules.module_author.pub_ts
       return pubTs >= lower && pubTs < upper
     })
