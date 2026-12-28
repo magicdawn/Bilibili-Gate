@@ -159,6 +159,11 @@ export function TabPaneRecTabsConfig() {
                 }
               />
               <CheckboxSettingItem
+                configPath='dynamicFeed.showSelf'
+                label='展示「我的动态」'
+                tooltip='在「全部」下方展示「我的动态」入口'
+              />
+              <CheckboxSettingItem
                 configPath='dynamicFeed.videoOnly'
                 label='只显示视频'
                 tooltip={explainForFlag(

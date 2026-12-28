@@ -1,11 +1,11 @@
-export interface AnonymousLoginInfoJson {
+export interface AnonymousInfoJson {
   code: number
   message: string
   ttl: number
-  data: AnonymousLoginInfo
+  data: AnonymousInfo
 }
 
-export interface AnonymousLoginInfo {
+export interface AnonymousInfo {
   isLogin: boolean
   wbi_img: WbiImg
   ip_region: string
