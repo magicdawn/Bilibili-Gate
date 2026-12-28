@@ -1,5 +1,6 @@
 import { useMemoizedFn, useMount } from 'ahooks'
 import { Avatar, Badge, Button, Dropdown, Menu } from 'antd'
+import { compact } from 'es-toolkit'
 import { fastSortWithRules } from 'fast-sort-lens'
 import { useMemo, useState, type ReactNode } from 'react'
 import { useSnapshot } from 'valtio'
@@ -10,8 +11,9 @@ import { sidebarBottomLine, useRevealMenuSelectedKey, useSidebarVisible } from '
 import { ETab } from '$enums'
 import { AntdTooltip } from '$modules/antd/custom'
 import { IconForReset } from '$modules/icon'
+import { useSelfInfo } from '$modules/login-status'
 import { CopyBvidButtonsTabbarView } from '$modules/rec-services/_shared/copy-bvid-buttons'
-import { useSettingsSnapshot } from '$modules/settings'
+import { settings, useSettingsSnapshot } from '$modules/settings'
 import { getAvatarSrc } from '$utility/image'
 import { mapNameForSort, zhLocaleComparer } from '$utility/sort'
 import { usePopupContainer } from '../../_base'
@@ -28,16 +30,8 @@ import { SelectedGroupExternalLink } from './fragments'
 import { usePopoverRelated } from './popover-related'
 import type { AntMenuItem } from '$modules/antd'
 
-export function dynamicFeedFilterSelectUp(payload: Partial<typeof dfStore>) {
-  Object.assign(dfStore, payload)
-  // 选择了 up, 去除红点
-  if (payload.upMid) {
-    const item = dfStore.upList.find((x) => x.mid === payload.upMid)
-    if (item) item.has_update = false
-  }
-}
-
 const clearPayload: Partial<DynamicFeedStore> = {
+  selfMid: undefined,
   upMid: undefined,
   upName: undefined,
   upFace: undefined,
@@ -48,15 +42,22 @@ const clearPayload: Partial<DynamicFeedStore> = {
 // who's dynamic-feed
 // from: sidebar-menu | dropdown-menu
 function useScopeMenus(form: 'sidebar' | 'dropdown') {
-  const { upList, groups, selectedKey, viewingSomeUp, viewingSomeGroup } = useSnapshot(dfStore)
-  const onRefresh = useOnRefresh()
   const {
     followGroup: { enabled: followGroupEnabled },
-  } = useSettingsSnapshot().dynamicFeed
+    showSelf,
+  } = useSnapshot(settings.dynamicFeed)
+  const { upList, groups, selectedKey, viewingSomeUp, viewingSomeGroup, viewingSelf } = useSnapshot(dfStore)
+  const onRefresh = useOnRefresh()
   const { recSharedEmitter } = useRecSelfContext()
+  const { logined, mid: selfMid, face: selfFace } = useSelfInfo()
 
   const onSelect = useMemoizedFn((payload: Partial<typeof dfStore>) => {
-    dynamicFeedFilterSelectUp(payload)
+    Object.assign(dfStore, payload)
+    // 选择了 up, 去除红点
+    if (payload.upMid) {
+      const item = dfStore.upList.find((x) => x.mid === payload.upMid)
+      if (item) item.has_update = false
+    }
     onRefresh()
   })
 
@@ -65,6 +66,7 @@ function useScopeMenus(form: 'sidebar' | 'dropdown') {
     recSharedEmitter.emit('dynamic-feed:clear')
   })
 
+  const hasSelfEntry = !!(showSelf && logined && selfMid)
   const menuItems = useMemo((): AntMenuItem[] => {
     const itemAll: AntMenuItem = {
       key: 'all' satisfies DynamicFeedStoreSelectedKey,
@@ -73,6 +75,16 @@ function useScopeMenus(form: 'sidebar' | 'dropdown') {
       title: '全部',
       onClick: onClear,
     }
+
+    const itemSelf: AntMenuItem | undefined = hasSelfEntry
+      ? {
+          key: 'self' satisfies DynamicFeedStoreSelectedKey,
+          icon: selfFace ? <Avatar size='small' src={getAvatarSrc(selfFace)} /> : <Avatar size='small'>自</Avatar>,
+          label: '我的动态',
+          title: '我自己的动态',
+          onClick: () => onSelect({ ...clearPayload, selfMid }),
+        }
+      : undefined
 
     let groupItems: AntMenuItem[] = []
     if (followGroupEnabled) {
@@ -116,10 +128,10 @@ function useScopeMenus(form: 'sidebar' | 'dropdown') {
       }
     })
 
-    return [itemAll, ...groupItems, ...items]
-  }, [upList, followGroupEnabled, groups, form])
+    return compact([itemAll, itemSelf, ...groupItems, ...items])
+  }, [upList, followGroupEnabled, groups, form, hasSelfEntry, selfMid, selfFace])
 
-  const btnClearAvailable = viewingSomeUp || viewingSomeGroup
+  const btnClearAvailable = viewingSelf || viewingSomeUp || viewingSomeGroup
   const btnClearDisabledWhenUnavailable = (
     <AntdTooltip title='返回「全部」'>
       <Button onClick={onClear} className='icon-only-round-button' disabled={!btnClearAvailable}>
@@ -168,11 +180,12 @@ function useSharedElements() {
 }
 
 export function DynamicFeedTabbarView() {
-  const { viewingSomeUp, upName, upFace, selectedGroup } = useSnapshot(dfStore)
+  const { viewingSomeUp, viewingSelf, upName, upFace, selectedGroup } = useSnapshot(dfStore)
   const sidebarVisible = useSidebarVisible(ETab.DynamicFeed)
   const { menuItems, selectedKey, btnClear } = useScopeMenus('dropdown')
   const { popoverContainerRef, getPopupContainer, popoverTrigger, externalFilterInput, filterInput } =
     useSharedElements()
+  const { face: selfFace } = useSelfInfo()
 
   // try update on mount
   useMount(() => {
@@ -183,16 +196,21 @@ export function DynamicFeedTabbarView() {
   const followGroupMidsCount = selectedGroup?.count
   const upIcon = <IconForUp className='mt--2px size-14px' />
   const upAvtar = upFace ? <Avatar size={20} src={getAvatarSrc(upFace)} /> : undefined
-  const dropdownButtonIcon = viewingSomeUp ? (
+  const selfAvatar = selfFace ? <Avatar size={20} src={getAvatarSrc(selfFace)} /> : undefined
+  const dropdownButtonIcon = viewingSelf ? (
+    selfAvatar
+  ) : viewingSomeUp ? (
     upAvtar || upIcon
   ) : selectedGroup ? (
     <IconForGroup className='size-18px' />
   ) : undefined
-  const dropdownButtonLabel = viewingSomeUp
-    ? upName
-    : selectedGroup
-      ? selectedGroup.name + (followGroupMidsCount ? ` (${followGroupMidsCount})` : '')
-      : '全部'
+  const dropdownButtonLabel = viewingSelf
+    ? '我的动态'
+    : viewingSomeUp
+      ? upName
+      : selectedGroup
+        ? selectedGroup.name + (followGroupMidsCount ? ` (${followGroupMidsCount})` : '')
+        : '全部'
 
   const [scopeDropdownOpen, setScopeDropdownOpen] = useState(false)
   const scopeDropdownMenu = (

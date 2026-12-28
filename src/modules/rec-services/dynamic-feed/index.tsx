@@ -39,8 +39,8 @@ export function getDynamicFeedServiceConfig(usingDfStore: DynamicFeedStore = dfS
     /**
      * from dfStore
      */
-    // UP | 分组
-    upMid: snap.upMid,
+    // SELF | UP | 分组
+    upMid: snap.viewingSelf ? snap.selfMid : snap.upMid,
     groupId: snap.selectedGroupId,
     groupExpectedCount: snap.selectedGroup?.count,
     selectedKey: snap.selectedKey,

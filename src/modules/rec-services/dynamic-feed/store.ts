@@ -109,11 +109,13 @@ export const DynamicFeedVideoMinDurationConfig: Record<
 }
 
 export const DF_SELECTED_KEY_ALL = 'all' as const
+export const DF_SELECTED_KEY_SELF = 'self' as const
 export const DF_SELECTED_KEY_PREFIX_UP = 'up:' as const
 export const DF_SELECTED_KEY_PREFIX_GROUP = 'group:' as const
 
 export type DynamicFeedStoreSelectedKey =
   | typeof DF_SELECTED_KEY_ALL
+  | typeof DF_SELECTED_KEY_SELF
   | `${typeof DF_SELECTED_KEY_PREFIX_UP}${UpMidType}`
   | `${typeof DF_SELECTED_KEY_PREFIX_GROUP}${number}`
 
@@ -150,12 +152,17 @@ export type DynamicFeedStore = ReturnType<typeof createDfStore>
 export const dfStore = createDfStore()
 export function createDfStore() {
   return proxy({
+    // select a up
     upMid: upMidInitial as UpMidType | undefined,
     upName: upNameInitial as string | undefined,
     upFace: undefined as string | undefined,
     upList: [] as DynamicPortalUp[],
     upListUpdatedAt: 0,
 
+    // select self
+    selfMid: undefined as UpMidType | undefined,
+
+    // select a group
     groups: [] as FollowGroup[],
     groupsUpdatedAt: 0,
     selectedGroupId: groupIdInitial as number | undefined,
@@ -163,25 +170,28 @@ export function createDfStore() {
       if (typeof this.selectedGroupId !== 'number') return
       return this.groups.find((x) => x.tagid === this.selectedGroupId)
     },
-
     filterText: (QUERY_DYNAMIC_FILTER_TEXT ?? undefined) as string | undefined,
+
+    // 筛选 UP & 分组 select 控件的 key
+    get selectedKey(): DynamicFeedStoreSelectedKey {
+      if (this.selfMid) return DF_SELECTED_KEY_SELF
+      if (this.upMid) return `${DF_SELECTED_KEY_PREFIX_UP}${this.upMid}`
+      if (this.selectedGroupId !== undefined) return `${DF_SELECTED_KEY_PREFIX_GROUP}${this.selectedGroupId}`
+      return DF_SELECTED_KEY_ALL
+    },
 
     // 选择状态
     get viewingAll(): boolean {
       return this.selectedKey === DF_SELECTED_KEY_ALL
+    },
+    get viewingSelf(): boolean {
+      return this.selectedKey === DF_SELECTED_KEY_SELF
     },
     get viewingSomeUp(): boolean {
       return !!this.upMid
     },
     get viewingSomeGroup(): boolean {
       return this.selectedGroupId !== undefined
-    },
-
-    // 筛选 UP & 分组 select 控件的 key
-    get selectedKey(): DynamicFeedStoreSelectedKey {
-      if (this.upMid) return `${DF_SELECTED_KEY_PREFIX_UP}${this.upMid}`
-      if (this.selectedGroupId !== undefined) return `${DF_SELECTED_KEY_PREFIX_GROUP}${this.selectedGroupId}`
-      return DF_SELECTED_KEY_ALL
     },
 
     filterStateMap: dynamicFeedFilterStateMap,
@@ -275,9 +285,15 @@ void (async () => {
 if (QUERY_DYNAMIC_UP_MID) {
   subscribeOnKeys(
     dfStore,
-    ['upName', 'filterText', 'selectedGroup', 'viewingSomeUp', 'viewingAll'],
-    ({ upName, filterText, selectedGroup, viewingSomeUp, viewingAll }) => {
-      let title = viewingAll ? '动态' : viewingSomeUp ? `「${upName}」的动态` : `「${selectedGroup?.name}」分组动态`
+    ['upName', 'filterText', 'selectedGroup', 'viewingSomeUp', 'viewingAll', 'viewingSelf'],
+    ({ upName, filterText, selectedGroup, viewingSomeUp, viewingAll, viewingSelf }) => {
+      let title = viewingAll
+        ? '动态'
+        : viewingSelf
+          ? '自己的动态'
+          : viewingSomeUp
+            ? `「${upName}」的动态`
+            : `「${selectedGroup?.name}」分组动态`
       if (filterText) {
         title = `🔍【${filterText}】 - ${title}`
       }
