@@ -86,6 +86,7 @@ const descOwnerCss = css`
 export const VideoCardBottom = memo(function ({
   item,
   cardData,
+  href: hrefProp,
   className,
   gridDisplayMode,
   followed,
@@ -93,6 +94,7 @@ export const VideoCardBottom = memo(function ({
 }: {
   item: RecItemType
   cardData: IVideoCardData
+  href?: string
   className?: string
   gridDisplayMode?: EGridDisplayMode
   followed: boolean
@@ -104,7 +106,7 @@ export const VideoCardBottom = memo(function ({
   const {
     // video
     goto,
-    href,
+    href: cardHref,
 
     title,
     titleRender,
@@ -126,6 +128,7 @@ export const VideoCardBottom = memo(function ({
     historyDeviceIcon,
   } = cardData
 
+  const href = hrefProp ?? cardHref
   const isNormalVideo = goto === 'av'
 
   // fallback to href

@@ -158,6 +158,9 @@ export const initialSettings = {
     // 连续播放 https://www.bilibili.com/list/watchlater?bvid=&oid=
     continuePlay: true,
     continuePlayDirection: EContinuePlayDirection.Normal,
+
+    // 稍后再看重定向: 点开视频直接进入普通视频页
+    redirect: false,
   },
 
   /**
@@ -338,7 +341,6 @@ export const initialSettings = {
    */
   videoPlayPage: {
     addQuickLinks: false,
-    redirectWatchlater: false,
   },
 
   /**

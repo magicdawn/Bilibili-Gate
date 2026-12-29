@@ -23,7 +23,8 @@ import { isPgcSeasonRankItem, isPgcWebRankItem } from '$modules/rec-services/hot
 import { spaceUploadAvatarCache } from '$modules/rec-services/space-upload'
 import { SpaceUploadItemHelper } from '$modules/rec-services/space-upload/api/helper'
 import { buildSpaceUploadVideoCardUrl } from '$modules/rec-services/space-upload/store'
-import { buildWatchlaterVideoCardUrl } from '$modules/rec-services/watchlater/helper'
+import { buildWatchlaterVideoCardUrl } from '$modules/rec-services/watchlater/url'
+import { getSettingsSnapshot } from '$modules/settings'
 import { toHttps } from '$utility/url'
 import { formatDuration, formatTimestamp, getVideoInvalidReason, parseCount, parseDuration } from '$utility/video'
 import { NestedTitleHelper } from './normalize-helper'
@@ -334,7 +335,7 @@ function apiWatchlaterAdapter(item: WatchlaterItemExtend): IVideoCardData {
     </AntdTooltip>
   ) : undefined
 
-  const href = buildWatchlaterVideoCardUrl(item.bvid, item.aid)
+  const href = buildWatchlaterVideoCardUrl(item.bvid, item.aid, getSettingsSnapshot().watchlater)
 
   return {
     // video

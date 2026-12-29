@@ -2,9 +2,11 @@ import { useUpdateEffect } from 'ahooks'
 import { Button, Input, Tag } from 'antd'
 import { delay } from 'es-toolkit'
 import { useSnapshot } from 'valtio'
+import { HelpInfo } from '$components/_base/HelpInfo'
+import { SwitchSettingItem } from '$components/ModalSettings/setting-item'
 import { useOnRefresh, useRecSelfContext } from '$components/Recommends/rec.shared'
 import { AntdTooltip } from '$modules/antd/custom'
-import { IconForDelete, IconForShuffle, IconForTimeAsc, IconForTimeDesc } from '$modules/icon'
+import { IconForDelete, IconForHelp, IconForShuffle, IconForTimeAsc, IconForTimeDesc } from '$modules/icon'
 import { useMultiSelecting } from '$modules/multi-select/store'
 import { settings, useSettingsSnapshot } from '$modules/settings'
 import toast from '$utility/toast'
@@ -70,6 +72,8 @@ export function WatchlaterTabbarView({ service }: { service: WatchlaterRecServic
       />
 
       {totalTag}
+
+      <WatchlaterRedirectSettings />
 
       {itemsOrder !== WatchlaterItemsOrder.Shuffle && enableTabbarQuickSwitch && <WatchlaterContinuePlaySettings />}
 
@@ -156,13 +160,34 @@ function WatchlaterOrderSwitcher() {
 }
 
 export function WatchlaterContinuePlaySettings() {
-  const { continuePlayDirection } = useSnapshot(settings.watchlater)
+  const { continuePlayDirection, redirect } = useSnapshot(settings.watchlater)
   return (
     <GeneralContinuePlaySwitch
       enabledConfigPath={'watchlater.continuePlay'}
       direction={continuePlayDirection}
       onDirectionChange={(val) => (settings.watchlater.continuePlayDirection = val)}
       autoPlaylistName='稍后再看'
+      disabled={redirect}
     />
+  )
+}
+
+function WatchlaterRedirectSettings() {
+  return (
+    <div className='inline-flex-center gap-x-1'>
+      <SwitchSettingItem configPath='watchlater.redirect' size='small' />
+      <span>重定向</span>
+      <HelpInfo IconComponent={IconForHelp}>
+        <>
+          开启后, 在稍后再看中点开视频将直接进入普通视频页
+          <br />
+          /list/watchlater?bvid=BV... → /video/BV.../
+          <br />
+          B 站原生稍后再看页链接也会自动重定向
+          <br />
+          开启后「连续播放」不生效
+        </>
+      </HelpInfo>
+    </div>
   )
 }

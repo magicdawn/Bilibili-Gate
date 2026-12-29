@@ -16,6 +16,7 @@ export function GeneralContinuePlaySwitch({
   className,
   normalDirectionTooltip,
   reverseDirectionTooltip,
+  disabled,
 }: {
   enabledConfigPath: BooleanSettingsPath
   direction: EContinuePlayDirection
@@ -24,6 +25,7 @@ export function GeneralContinuePlaySwitch({
   autoPlaylistName?: string
   normalDirectionTooltip?: React.ReactNode
   reverseDirectionTooltip?: React.ReactNode
+  disabled?: boolean
 }) {
   const enabled = Boolean(get(useSettingsSnapshot(), enabledConfigPath))
 
@@ -40,15 +42,20 @@ export function GeneralContinuePlaySwitch({
       <CheckboxSettingItem
         configPath={enabledConfigPath}
         label='连续播放'
-        tooltip={explainForFlag(
-          `使用自动生成的${autoPlaylistName ? `「${autoPlaylistName}」` : ''}播放列表连续播放`,
-          '独立视频链接',
-        )}
+        disabled={disabled}
+        tooltip={
+          disabled
+            ? '重定向开启时, 连续播放不生效'
+            : explainForFlag(
+                `使用自动生成的${autoPlaylistName ? `「${autoPlaylistName}」` : ''}播放列表连续播放`,
+                '独立视频链接',
+              )
+        }
       />
       <Radio.Group
         size='small'
         buttonStyle='solid'
-        disabled={!enabled}
+        disabled={!enabled || disabled}
         value={direction}
         onChange={(e) => {
           const val = e.target.value

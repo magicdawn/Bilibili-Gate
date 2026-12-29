@@ -69,6 +69,7 @@ export function TabPaneRecTabsConfig() {
             'watchlater.addSeparator',
             'watchlater.continuePlay',
             'watchlater.continuePlayDirection',
+            'watchlater.redirect',
             'fav.addSeparator',
             'dynamicFeed.followGroup.enabled',
             'dynamicFeed.showLive',

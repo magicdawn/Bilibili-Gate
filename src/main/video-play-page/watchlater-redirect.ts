@@ -6,7 +6,7 @@ import { getWatchlaterRedirectUrl } from './watchlater-redirect.util'
 const debug = baseDebug.extend('watchlater-redirect')
 
 export function setupWatchlaterRedirect() {
-  if (!settings.videoPlayPage.redirectWatchlater) return false
+  if (!settings.watchlater.redirect) return false
 
   if (tryRedirect()) return true
 

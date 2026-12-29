@@ -52,7 +52,7 @@ import { useMultiSelectState } from '$modules/multi-select/store'
 import { SpaceUploadItemHelper } from '$modules/rec-services/space-upload/api/helper'
 import { buildSpaceUploadVideoCardUrl, spaceUploadStore } from '$modules/rec-services/space-upload/store'
 import { useWatchlaterState } from '$modules/rec-services/watchlater'
-import { buildWatchlaterVideoCardUrl } from '$modules/rec-services/watchlater/helper'
+import { buildWatchlaterVideoCardUrl } from '$modules/rec-services/watchlater/url'
 import { settings, useSettingsSnapshot } from '$modules/settings'
 import { isWebApiSuccess } from '$request'
 import { isFirefoxLike } from '$ua'
@@ -271,6 +271,7 @@ const VideoCardInner = memo(function VideoCardInner({
     watchlaterSettings.itemsOrder,
     watchlaterSettings.continuePlay,
     watchlaterSettings.continuePlayDirection,
+    watchlaterSettings.redirect,
     spaceUploadSettings.continuePlay,
     spaceUploadSettings.continuePlayDirection,
     spaceUploadItemsOrder,
@@ -492,6 +493,7 @@ const VideoCardInner = memo(function VideoCardInner({
   const contextMenus = useContextMenus({
     item,
     cardData,
+    href,
     tab,
     isNormalVideo,
     watchlaterHandle,
@@ -741,6 +743,7 @@ const VideoCardInner = memo(function VideoCardInner({
     <VideoCardBottom
       item={item}
       cardData={cardData}
+      href={href}
       gridDisplayMode={gridDisplayMode}
       followed={followed}
       onVideoLinkClick={multiSelecting ? toggleMultiSelect : handleVideoLinkClickWithExtraAction}

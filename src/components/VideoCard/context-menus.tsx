@@ -63,6 +63,7 @@ export const clsContextMenuIcon = 'size-16px' // icon 可能看起来不一样�
 type UseContextMenuOptions = {
   item: RecItemType
   cardData: IVideoCardData
+  href?: string
   tab: ETab
   isNormalVideo: boolean
   multiSelecting?: boolean
@@ -83,6 +84,7 @@ type UseContextMenuOptions = {
 export function useContextMenus({
   item,
   cardData,
+  href: hrefProp,
   tab,
   isNormalVideo,
 
@@ -105,12 +107,14 @@ export function useContextMenus({
     avid,
     bvid,
     cover,
-    href,
+    href: cardHref,
     recommendReason,
     // author
     authorName,
     authorMid,
   } = cardData
+
+  const href = hrefProp ?? cardHref
 
   /* #region from settings */
   const {
