@@ -11,6 +11,7 @@ export function TabPaneOtherPages() {
           paths={[
             'fav.useCustomFavPicker.onPlayPage',
             'videoPlayPage.addQuickLinks',
+            'videoPlayPage.redirectWatchlater',
             'videoCard.videoPreview.addTo.searchPage',
             'videoCard.videoPreview.addTo.defaultHomepage',
           ]}
@@ -47,6 +48,17 @@ export function TabPaneOtherPages() {
           configPath='videoPlayPage.addQuickLinks'
           label={`添加快速链接`}
           tooltip={<>添加合集快速链接</>}
+        />
+        <CheckboxSettingItem
+          configPath='videoPlayPage.redirectWatchlater'
+          label='稍后再看重定向'
+          tooltip={
+            <>
+              在稍后再看页点开视频时, 重定向到普通视频播放页
+              <br />
+              /list/watchlater?bvid=BV... → /video/BV.../
+            </>
+          }
         />
       </SettingsGroup>
 

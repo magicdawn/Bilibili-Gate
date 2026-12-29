@@ -338,6 +338,7 @@ export const initialSettings = {
    */
   videoPlayPage: {
     addQuickLinks: false,
+    redirectWatchlater: false,
   },
 
   /**

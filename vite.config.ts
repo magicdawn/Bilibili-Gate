@@ -160,6 +160,7 @@ export default defineConfig(({ command, mode }) => ({
           'https://www.bilibili.com/index.html',
           'https://www.bilibili.com/index.html?*',
           'https://www.bilibili.com/video/*',
+          'https://www.bilibili.com/list/watchlater',
           'https://www.bilibili.com/list/watchlater?*',
           'https://www.bilibili.com/bangumi/play/*',
           'https://space.bilibili.com/*',
