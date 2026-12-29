@@ -98,7 +98,7 @@ export interface IVideoCardData {
 
   // author
   authorName?: string
-  authorFace?: string
+  authorAvatar?: string
   authorMid?: number
   followed?: boolean // 是否「已关注」
 
@@ -156,7 +156,7 @@ export const normalizeCardData = memoize(
     })
 
     // handle mixed content
-    if (ret.authorFace) ret.authorFace = toHttps(ret.authorFace)
+    if (ret.authorAvatar) ret.authorAvatar = toHttps(ret.authorAvatar)
     if (ret.cover) ret.cover = toHttps(ret.cover)
 
     // empty string -> undefined
@@ -265,7 +265,7 @@ function apiIpadAppAdapter(item: AppRecItemExtend): IVideoCardData {
 
     // author
     authorName: item.args.up_name || descAuthorName,
-    authorFace: item.avatar?.cover,
+    authorAvatar: item.avatar?.cover,
     authorMid: item.args.up_id,
 
     // desc
@@ -310,7 +310,7 @@ function apiPcAdapter(item: PcRecItemExtend): IVideoCardData {
 
     // author
     authorName: item.owner?.name,
-    authorFace: item.owner?.face,
+    authorAvatar: item.owner?.face,
     authorMid: item.owner?.mid,
   }
 }
@@ -369,7 +369,7 @@ function apiWatchlaterAdapter(item: WatchlaterItemExtend): IVideoCardData {
 
     // author
     authorName: item.owner.name,
-    authorFace: item.owner.face,
+    authorAvatar: item.owner.face,
     authorMid: item.owner.mid,
   }
 }
@@ -407,7 +407,7 @@ function apiFavAdapter(item: FavItemExtend): IVideoCardData {
 
     // author
     authorName: item.upper.name,
-    authorFace: item.upper.face,
+    authorAvatar: item.upper.face,
     authorMid: item.upper.mid,
   }
 }
@@ -441,7 +441,7 @@ function apiPopularGeneralAdapter(item: PopularGeneralItemExtend): IVideoCardDat
 
     // author
     authorName: item.owner.name,
-    authorFace: item.owner.face,
+    authorAvatar: item.owner.face,
     authorMid: item.owner.mid,
   }
 }
@@ -473,7 +473,7 @@ function apiPopularWeeklyAdapter(item: PopularWeeklyItemExtend): IVideoCardData 
 
     // author
     authorName: item.owner.name,
-    authorFace: item.owner.face,
+    authorAvatar: item.owner.face,
     authorMid: item.owner.mid,
   }
 }
@@ -541,7 +541,7 @@ function apiRankAdapter(item: RankItemExtend): IVideoCardData {
 
     // author
     authorName: item.owner.name,
-    authorFace: item.owner.face,
+    authorAvatar: item.owner.face,
     authorMid: item.owner.mid,
   }
 }
@@ -581,7 +581,7 @@ function apiLiveAdapter(item: LiveItemExtend): IVideoCardData {
     statItems: defineStatItems([{ field: 'live:viewed-by', value: item.text_small }]),
     // author
     authorName: item.uname,
-    authorFace: item.face,
+    authorAvatar: item.face,
     authorMid: item.uid,
   }
 }
@@ -653,7 +653,7 @@ function apiSpaceUploadAdapter(item: SpaceUploadItemExtend): IVideoCardData {
 
     // author
     authorName: item.author,
-    authorFace: spaceUploadAvatarCache.get(item.mid),
+    authorAvatar: spaceUploadAvatarCache.get(item.mid),
     authorMid,
     cardBadges: defineCardBadges(
       isCollection && {
@@ -706,7 +706,7 @@ function apiLikedAdapter(item: LikedItemExtend): IVideoCardData {
 
     // author
     authorName: item.author,
-    authorFace: videoDetail?.owner.face,
+    authorAvatar: videoDetail?.owner.face,
     authorMid: videoDetail?.owner.mid,
   }
 }
@@ -781,7 +781,7 @@ function apiHistoryAdapter(item: HistoryItemExtend): IVideoCardData {
     cardBadges,
 
     // author
-    authorFace: item.author_face || undefined,
+    authorAvatar: item.author_face || undefined,
     authorMid: item.author_mid || undefined, // 可能为无意义的 0
     authorName: item.author_name || undefined,
 

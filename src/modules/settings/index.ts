@@ -126,7 +126,7 @@ export const initialSettings = {
   dynamicFeed: {
     showLive: true, // 在动态中显示直播
     videoOnly: false, // type:all | type:video
-    showSelf: false, // 自己的动态, UP 实用
+    showSelf: false, // 我自己的动态, UP 实用
 
     followGroup: {
       enabled: true, // 下拉筛选支持 - 关注分组

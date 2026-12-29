@@ -285,8 +285,8 @@ importers:
         specifier: ^11.0.1
         version: 11.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-virtuoso:
-        specifier: ^4.18.27
-        version: 4.18.27(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^4.18.28
+        version: 4.18.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ring-buffer-ts:
         specifier: ^1.2.0
         version: 1.2.0
@@ -306,8 +306,8 @@ importers:
         specifier: ^2.3.2
         version: 2.3.2(@types/react@19.3.4)(react@19.3.1)
       valtio-reactive:
-        specifier: ^0.2.0
-        version: 0.2.0(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1))
+        specifier: ^0.2.1
+        version: 0.2.1(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1))
       valtio-select:
         specifier: ^0.3.0
         version: 0.3.0(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1))
@@ -394,8 +394,8 @@ importers:
         specifier: ^9.1.7
         version: 9.1.7
       knip:
-        specifier: ^6.58.0
-        version: 6.58.0
+        specifier: ^6.59.0
+        version: 6.59.0
       lint-staged:
         specifier: ^17.7.1
         version: 17.7.1
@@ -4038,8 +4038,8 @@ packages:
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
 
-  knip@6.58.0:
-    resolution: {integrity: sha512-8nsR2coSp3AS4uFclRFVX5DOAS3Fi9SFhPUj3ztW2M+xKzfVP7xXqx9drWlcOFj9hLACQt6rhVtmcjCiiGIHpg==}
+  knip@6.59.0:
+    resolution: {integrity: sha512-go++yOJs8hIFiCAz/XqazSyreUFOhv/daDOVhSqv6eL3P0ZI6iSHqRq7NneMVmuflP3HnZoOlCGoR++1ZzE9qw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -4697,8 +4697,8 @@ packages:
   react-is@19.2.8:
     resolution: {integrity: sha512-s5un28nYxKJw5gvUHyW5PCC28CvBqLu9r3cWgzHT4Vo/5fqqkFcdRYsGcKf50WMPpjjFZS5d76fn3YCo2njKwQ==}
 
-  react-virtuoso@4.18.27:
-    resolution: {integrity: sha512-nrl48wODTsZH3OE9YVbKlgm2wjOP/sMArWAuM0xCEu2vfmJyNfC4847TUityf6qWqk1UcGcfygF0lcSQ33CaPA==}
+  react-virtuoso@4.18.28:
+    resolution: {integrity: sha512-l0bLs7iqt8Qho2W/5/AAJKr9eyJZXpn6AoHZnA1kVVmExSRA/ykHZF50u/3Ln1Es3LrVZiTNVrCY/TTat4IHdg==}
     peerDependencies:
       react: '>=16 || >=17 || >= 18 || >= 19'
       react-dom: '>=16 || >=17 || >= 18 || >=19'
@@ -5346,10 +5346,10 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  valtio-reactive@0.2.0:
-    resolution: {integrity: sha512-Zl1vr0w2S33QP9wBRX60p1LczyHrX+AWLB3iRl1doCdUTKaCziSj9GZIyrEIMykfjd0b3t27+X44phKOplcyfg==}
+  valtio-reactive@0.2.1:
+    resolution: {integrity: sha512-4qnGBstZjPE0RQ8jy+M+q/7IuTONB+KZCe6SFcO4hf/LyxLCbSdkcQ5fJCpOB4+Pg7ttQvC8Xs50ILWB/pyX2A==}
     peerDependencies:
-      valtio: '>=2.0.0'
+      valtio: ^2.0.0
 
   valtio-select@0.3.0:
     resolution: {integrity: sha512-lNMsgYuv8xwh49mvHKlEOUrmms57qbhLHq8u7/d6i3KzqO5IWKnMf6UYKk5aV1HKrcL4W3G9tf2ir0qY0rzSLg==}
@@ -9049,7 +9049,7 @@ snapshots:
     dependencies:
       '@keyv/serialize': 1.1.1
 
-  knip@6.58.0:
+  knip@6.59.0:
     dependencies:
       formatly: 0.14.1
       get-tsconfig: 4.14.8
@@ -9930,7 +9930,7 @@ snapshots:
 
   react-is@19.2.8: {}
 
-  react-virtuoso@4.18.27(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-virtuoso@4.18.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -10578,7 +10578,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  valtio-reactive@0.2.0(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1)):
+  valtio-reactive@0.2.1(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1)):
     dependencies:
       valtio: 2.3.2(@types/react@19.3.4)(react@19.3.1)
 

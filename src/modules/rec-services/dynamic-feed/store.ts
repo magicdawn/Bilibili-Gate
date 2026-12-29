@@ -155,7 +155,7 @@ export function createDfStore() {
     // select a up
     upMid: upMidInitial as UpMidType | undefined,
     upName: upNameInitial as string | undefined,
-    upFace: undefined as string | undefined,
+    upAvatar: undefined as string | undefined,
     upList: [] as DynamicPortalUp[],
     upListUpdatedAt: 0,
 
@@ -290,7 +290,7 @@ if (QUERY_DYNAMIC_UP_MID) {
       let title = viewingAll
         ? '动态'
         : viewingSelf
-          ? '自己的动态'
+          ? '我的动态'
           : viewingSomeUp
             ? `「${upName}」的动态`
             : `「${selectedGroup?.name}」分组动态`

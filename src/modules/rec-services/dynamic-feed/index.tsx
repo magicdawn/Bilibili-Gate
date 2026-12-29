@@ -494,9 +494,9 @@ export class DynamicFeedRecService extends BaseTabService<AllowedItemType> {
       items[0]
     ) {
       const authorName = items[0].modules.module_author?.name
-      const authorFace = items[0].modules.module_author?.face
+      const authorAvatar = items[0].modules.module_author?.face
       dfStore.upName = authorName
-      dfStore.upFace = authorFace
+      dfStore.upAvatar = authorAvatar
     }
 
     // update group count if needed

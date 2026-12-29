@@ -116,7 +116,7 @@ export const VideoCardBottom = memo(function ({
 
     // author
     authorName,
-    authorFace,
+    authorAvatar,
     authorMid,
 
     // adpater specific
@@ -319,8 +319,8 @@ export const VideoCardBottom = memo(function ({
             streaming ? 'ring-gate-primary' : 'ring-gate-border',
           )}
         >
-          {authorFace ? (
-            <Avatar src={getAvatarSrc(authorFace)} />
+          {authorAvatar ? (
+            <Avatar src={getAvatarSrc(authorAvatar)} />
           ) : (
             <Avatar>{authorName?.[0] || appRecommendDesc?.[0] || ''}</Avatar>
           )}

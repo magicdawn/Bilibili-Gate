@@ -29,9 +29,9 @@ function supportWebp() {
 
 export const shouldUseAvif = !isSafari && (await supportAvif())
 
-export function getAvatarSrc(avatar: string) {
+export function getAvatarSrc(avatarUrl: string) {
   const suffix = shouldUseAvif ? '.avif' : '.webp'
-  return `${toHttps(avatar)}@96w_96h_1c_1s_!web-avatar${suffix}`
+  return `${toHttps(avatarUrl)}@96w_96h_1c_1s_!web-avatar${suffix}`
 }
 
 export function preloadImg(src: string) {

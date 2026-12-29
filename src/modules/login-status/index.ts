@@ -77,10 +77,10 @@ export function useSelfInfo() {
   const { info } = useSnapshot(loginStore)
   const logined = !!info?.isLogin
   let mid: UpMidType | undefined
-  let face: string | undefined
+  let avatar: string | undefined
   if (isLoginInfo(info)) {
     mid = info.mid
-    face = info.face
+    avatar = info.face
   }
-  return { logined, mid, face }
+  return { logined, mid, avatar }
 }

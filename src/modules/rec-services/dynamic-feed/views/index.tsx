@@ -34,7 +34,7 @@ const clearPayload: Partial<DynamicFeedStore> = {
   selfMid: undefined,
   upMid: undefined,
   upName: undefined,
-  upFace: undefined,
+  upAvatar: undefined,
   filterText: undefined,
   selectedGroupId: undefined,
 }
@@ -49,7 +49,7 @@ function useScopeMenus(form: 'sidebar' | 'dropdown') {
   const { upList, groups, selectedKey, viewingSomeUp, viewingSomeGroup, viewingSelf } = useSnapshot(dfStore)
   const onRefresh = useOnRefresh()
   const { recSharedEmitter } = useRecSelfContext()
-  const { logined, mid: selfMid, face: selfFace } = useSelfInfo()
+  const { logined, mid: selfMid, avatar: selfAvatar } = useSelfInfo()
 
   const onSelect = useMemoizedFn((payload: Partial<typeof dfStore>) => {
     Object.assign(dfStore, payload)
@@ -79,7 +79,7 @@ function useScopeMenus(form: 'sidebar' | 'dropdown') {
     const itemSelf: AntMenuItem | undefined = hasSelfEntry
       ? {
           key: 'self' satisfies DynamicFeedStoreSelectedKey,
-          icon: selfFace ? <Avatar size='small' src={getAvatarSrc(selfFace)} /> : <Avatar size='small'>自</Avatar>,
+          icon: selfAvatar ? <Avatar size='small' src={getAvatarSrc(selfAvatar)} /> : <Avatar size='small'>我</Avatar>,
           label: '我的动态',
           title: '我自己的动态',
           onClick: () => onSelect({ ...clearPayload, selfMid }),
@@ -123,13 +123,13 @@ function useScopeMenus(form: 'sidebar' | 'dropdown') {
         ),
         title: up.uname,
         onClick() {
-          onSelect({ ...clearPayload, upMid: up.mid, upName: up.uname, upFace: up.face })
+          onSelect({ ...clearPayload, upMid: up.mid, upName: up.uname, upAvatar: up.face })
         },
       }
     })
 
     return compact([itemAll, itemSelf, ...groupItems, ...items])
-  }, [upList, followGroupEnabled, groups, form, hasSelfEntry, selfMid, selfFace])
+  }, [upList, followGroupEnabled, groups, form, hasSelfEntry, selfMid, selfAvatar])
 
   const btnClearAvailable = viewingSelf || viewingSomeUp || viewingSomeGroup
   const btnClearDisabledWhenUnavailable = (
@@ -180,12 +180,12 @@ function useSharedElements() {
 }
 
 export function DynamicFeedTabbarView() {
-  const { viewingSomeUp, viewingSelf, upName, upFace, selectedGroup } = useSnapshot(dfStore)
+  const { viewingSomeUp, viewingSelf, upName, upAvatar, selectedGroup } = useSnapshot(dfStore)
   const sidebarVisible = useSidebarVisible(ETab.DynamicFeed)
   const { menuItems, selectedKey, btnClear } = useScopeMenus('dropdown')
   const { popoverContainerRef, getPopupContainer, popoverTrigger, externalFilterInput, filterInput } =
     useSharedElements()
-  const { face: selfFace } = useSelfInfo()
+  const { avatar: selfAvatar } = useSelfInfo()
 
   // try update on mount
   useMount(() => {
@@ -195,12 +195,14 @@ export function DynamicFeedTabbarView() {
   // #region scope dropdown
   const followGroupMidsCount = selectedGroup?.count
   const upIcon = <IconForUp className='mt--2px size-14px' />
-  const upAvtar = upFace ? <Avatar size={20} src={getAvatarSrc(upFace)} /> : undefined
-  const selfAvatar = selfFace ? <Avatar size={20} src={getAvatarSrc(selfFace)} /> : undefined
+  const createAvatarEl = (url: string | undefined): ReactNode =>
+    url ? <Avatar size={20} src={getAvatarSrc(url)} /> : undefined
+  const upAvatarEl = createAvatarEl(upAvatar)
+  const selfAvatarEl = createAvatarEl(selfAvatar)
   const dropdownButtonIcon = viewingSelf ? (
-    selfAvatar
+    selfAvatarEl
   ) : viewingSomeUp ? (
-    upAvtar || upIcon
+    upAvatarEl || upIcon
   ) : selectedGroup ? (
     <IconForGroup className='size-18px' />
   ) : undefined

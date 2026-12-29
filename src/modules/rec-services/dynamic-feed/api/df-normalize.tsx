@@ -62,7 +62,7 @@ export function normalizeDynamicFeedItem(item: DynamicFeedItem): IVideoCardData 
 
   const sharedCardData = {
     authorName: author?.name,
-    authorFace: author?.face,
+    authorAvatar: author?.face,
     authorMid: author?.mid,
     followed: Boolean(author?.following),
     pubts: author?.pub_ts,
