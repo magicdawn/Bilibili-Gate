@@ -292,6 +292,20 @@ pnpm build # build 完会自动使用 Chrome 打开安装地址
 - 会使用 main 分支代码自动构建
 - 构建结果: 即上面提到的 [开发版](https://github.com/magicdawn/Bilibili-Gate/raw/release-nightly/bilibili-gate.mini.user.js)
 
+## Pull Request
+
+### 关于 PR
+
+对于新 feature PR, 需要使用 issue or dicussion 讨论。直开 PR 我理解不了你的需求我大概率不会接受。
+
+### Pull Requests are Free Puppies
+
+https://lobste.rs/s/aqk7vl/pull_requests_are_free_puppies
+
+> it's not free. What you're doing is asking me - you've got this cool feature, and you want me to maintain it for you, to document it for you, to test it for you, to maintain it for you for the next twenty-five years. That's not free.
+
+我认同这个观点，我对 PR 比较谨慎和严格。你可以 keep your own fork.
+
 ## 支持
 
 - 请在 [GitHub](https://github.com/magicdawn/Bilibili-Gate) 点个 Star :)
