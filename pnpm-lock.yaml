@@ -306,8 +306,8 @@ importers:
         specifier: ^2.3.2
         version: 2.3.2(@types/react@19.3.4)(react@19.3.1)
       valtio-reactive:
-        specifier: ^0.3.0
-        version: 0.3.0(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1))
+        specifier: ^0.2.1
+        version: 0.2.1(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1))
       valtio-select:
         specifier: ^0.3.0
         version: 0.3.0(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1))
@@ -5346,10 +5346,10 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  valtio-reactive@0.3.0:
-    resolution: {integrity: sha512-6thQp/g5O1irYE/9ISNXfDe+2IwIZ2atimb5vlvj2mt+iOvhQ0zko5Lvw+roXiccriYCsNQjN8NCrYyLRHZABg==}
+  valtio-reactive@0.2.1:
+    resolution: {integrity: sha512-4qnGBstZjPE0RQ8jy+M+q/7IuTONB+KZCe6SFcO4hf/LyxLCbSdkcQ5fJCpOB4+Pg7ttQvC8Xs50ILWB/pyX2A==}
     peerDependencies:
-      valtio: ^3.0.0-alpha.0
+      valtio: ^2.0.0
 
   valtio-select@0.3.0:
     resolution: {integrity: sha512-lNMsgYuv8xwh49mvHKlEOUrmms57qbhLHq8u7/d6i3KzqO5IWKnMf6UYKk5aV1HKrcL4W3G9tf2ir0qY0rzSLg==}
@@ -10576,7 +10576,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  valtio-reactive@0.3.0(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1)):
+  valtio-reactive@0.2.1(valtio@2.3.2(@types/react@19.3.4)(react@19.3.1)):
     dependencies:
       valtio: 2.3.2(@types/react@19.3.4)(react@19.3.1)
 

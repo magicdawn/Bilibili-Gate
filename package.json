@@ -66,7 +66,7 @@
     "ua-parser-js": "^1.0.41",
     "unocss-merge": "^0.10.0",
     "valtio": "^2.3.2",
-    "valtio-reactive": "^0.3.0",
+    "valtio-reactive": "^0.2.1",
     "valtio-select": "^0.3.0"
   },
   "devDependencies": {
